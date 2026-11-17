@@ -1,0 +1,81 @@
+{
+  "core": [
+    {
+      "id": "dbscan-numpy",
+      "title": "DBSCAN Clustering in NumPy",
+      "description": "Creation and evaluation of a spatial clustering model built from scratch in NumPy — including data processing and a faithful implementation of the DBSCAN algorithm, adapted from the original paper by Ester et al. (1996).",
+      "tags": [
+        "Python",
+        "NumPy",
+        "Clustering",
+        "From Scratch"
+      ],
+      "icon": "layers",
+      "image": "images/DBSCAN.JPG",
+      "links": [
+        {
+          "label": "View Notebook",
+          "url": "https://github.com/Dennis9699/MyProfile/blob/main/Clustering_project/DBSCAN_Dennis_Linnert.ipynb"
+        }
+      ]
+    },
+    {
+      "id": "nlp-bengio-reimplementation",
+      "title": "NLP Reimplementation in PyTorch",
+      "description": "Reimplementation of Bengio et al. (2003), “A Neural Probabilistic Language Model” — building the neural network in PyTorch and comparing it against classical n-gram models.",
+      "tags": [
+        "Python",
+        "PyTorch",
+        "NLP",
+        "Deep Learning"
+      ],
+      "icon": "message",
+      "image": "images/NN.jpg",
+      "links": [
+        {
+          "label": "View Notebook",
+          "url": "https://github.com/Dennis9699/MyProfile/blob/main/NLP_project/Bengio%20et%20al.%20(2003)%20Reimplementation.ipynb"
+        }
+      ]
+    },
+    {
+      "id": "ai-tutoring-platform",
+      "title": "AI-Powered Tutoring Platform",
+      "description": "A Java web service (Maven, RESTful HTTP) for an AI tutoring platform powered by OpenAI's ChatGPT — API endpoints designed and tested with Postman.",
+      "tags": [
+        "Java",
+        "Maven",
+        "REST API",
+        "OpenAI"
+      ],
+      "icon": "graduation",
+      "image": "images/API.JPG",
+      "links": [
+        {
+          "label": "View Project",
+          "url": "https://github.com/Dennis9699/MyProfile/tree/main/AI_tutoring_platform"
+        }
+      ]
+    },
+    {
+      "id": "cyber-security-threat-detection",
+      "title": "Cyber-Security Threat Detection",
+      "description": "GenAI-driven generation of Data Flow Diagrams (DFDs) and detection of security threats with Random Forests and neural networks, deployed as an ML application using Streamlit.",
+      "tags": [
+        "Python",
+        "GenAI",
+        "Random Forest",
+        "Streamlit"
+      ],
+      "icon": "shield",
+      "image": "images/RandomForest.jpg",
+      "links": [
+        {
+          "label": "View Project",
+          "url": "https://github.com/Dennis9699/MyProfile/tree/main/threat_modeling_algorithm_app"
+        }
+      ]
+    }
+  ],
+  "featured": []
+}

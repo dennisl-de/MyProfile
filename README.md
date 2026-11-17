@@ -1,16 +1,31 @@
-# Dennis Linnert's Portfolio
+# Dennis Linnert — Portfolio
 
-Welcome to my GitHub portfolio! 
+Live at **https://dennis9699.github.io/MyProfile/**
 
-I am Dennis - AI and Data Analytics enthusiast :) 
+Single-page portfolio (About, Experience, Education, Projects, Skills, Contact) —
+plain HTML/CSS/vanilla JS, **no build step**. Pushing to `main` deploys via
+GitHub Pages in under a minute.
 
-Feel free to reach out to me - always looking for new challenges!
+## Quick facts
 
-Visit my GitHub Page: https://dennis9699.github.io/MyProfile/# 
+| What | Where |
+| --- | --- |
+| Page | `index.html` (+ `css/styles.css`, `js/main.js`) |
+| Project cards | `data/projects.json` → rendered client-side |
+| Curated registry for selected local projects | `featured-projects.json` |
+| Publish script | `scripts/publish-portfolio.mjs` |
+| Agent manual | `AGENTS.md` (read this first if you are an AI agent) |
 
-## Contact Information
+## Publishing a selected local project
+
+```sh
+# 1. add the project to featured-projects.json (schema in AGENTS.md)
+node scripts/publish-portfolio.mjs --dry-run   # validate + diff
+node scripts/publish-portfolio.mjs --push      # update + commit + push → auto-deploy
+```
+
+## Contact
 
 - **Email**: [dennis.linnert@hotmail.com](mailto:dennis.linnert@hotmail.com)
-- **LinkedIn**: [LinkedIn Profile](https://www.linkedin.com/in/dennis-linnert-7a99b620b)
-
-Thank you for visiting. Feel free to explore the projects and reach out if you have any questions.
+- **LinkedIn**: [Dennis Linnert](https://www.linkedin.com/in/dennis-linnert-7a99b620b)
+- **GitHub**: [Dennis9699](https://github.com/Dennis9699)
