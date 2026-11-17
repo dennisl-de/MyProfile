@@ -7,6 +7,9 @@
  * `featured`; the `core` section is never touched), and optionally commits
  * and pushes — GitHub Pages deploys automatically from `main`.
  *
+ * Card text is bilingual: `title`, `description` and `links[].label` must be
+ * `{ "en": "...", "de": "..." }` objects so both site languages render.
+ *
  * Usage:
  *   node scripts/publish-portfolio.mjs --dry-run   validate + show what would change
  *   node scripts/publish-portfolio.mjs              update data/projects.json
@@ -32,6 +35,16 @@ const workspaceRoot = resolve(repoRoot, "..", "..");
 const KNOWN_ICONS = new Set([
   "layers", "message", "graduation", "shield", "app", "code", "database", "sparkles", "box",
 ]);
+
+/** Card text must provide both site languages. */
+const isI18nText = (value) =>
+  Boolean(value) &&
+  typeof value === "object" &&
+  !Array.isArray(value) &&
+  typeof value.en === "string" &&
+  value.en.trim().length > 0 &&
+  typeof value.de === "string" &&
+  value.de.trim().length > 0;
 
 const args = new Set(process.argv.slice(2));
 if (args.has("--help") || args.has("-h")) {
@@ -90,9 +103,15 @@ registry.forEach((entry, i) => {
     seenIds.add(id);
   }
 
-  if (!title || typeof title !== "string") errors.push(`${where} (${id || "?"}): "title" is required`);
-  if (!description || typeof description !== "string") {
-    errors.push(`${where} (${id || "?"}): "description" is required`);
+  if (!isI18nText(title)) {
+    errors.push(
+      `${where} (${id || "?"}): "title" must be an object with non-empty "en" and "de" strings`
+    );
+  }
+  if (!isI18nText(description)) {
+    errors.push(
+      `${where} (${id || "?"}): "description" must be an object with non-empty "en" and "de" strings`
+    );
   }
 
   if (entry.tags !== undefined) {
@@ -130,8 +149,10 @@ registry.forEach((entry, i) => {
       errors.push(`${where} (${id}): "links" must be an array of { label, url }`);
     } else {
       entry.links.forEach((l, j) => {
-        if (!l || typeof l !== "object" || !l.label || !l.url || !/^https?:\/\//.test(l.url)) {
-          errors.push(`${where} (${id}): links[${j}] must have "label" and an http(s) "url"`);
+        if (!l || typeof l !== "object" || !isI18nText(l.label) || !l.url || !/^https?:\/\//.test(l.url)) {
+          errors.push(
+            `${where} (${id}): links[${j}] must have an i18n "label" ({ en, de }) and an http(s) "url"`
+          );
         }
       });
       const hasRepoLink = (entry.links || []).some((l) => /github\.com/.test(l.url || ""));

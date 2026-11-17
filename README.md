@@ -2,19 +2,26 @@
 
 Live at **https://dennis9699.github.io/MyProfile/**
 
-Single-page portfolio (About, Experience, Education, Projects, Skills, Contact) —
-plain HTML/CSS/vanilla JS, **no build step**. Pushing to `main` deploys via
-GitHub Pages in under a minute.
+Single-page portfolio (About, Experience, Education, Projects, Skills, Contact)
+with a light editorial "paper" design — plain HTML/CSS/vanilla JS, **no build
+step**. The site is **bilingual (EN/DE)**; use the nav toggle, or open
+`?lang=de` / `?lang=en`. Pushing to `main` deploys via GitHub Pages in under a
+minute.
 
 ## Quick facts
 
 | What | Where |
 | --- | --- |
 | Page | `index.html` (+ `css/styles.css`, `js/main.js`) |
-| Project cards | `data/projects.json` → rendered client-side |
+| UI translations | `js/i18n.js` (EN/DE dictionary, toggle, language resolution) |
+| Project cards | `data/projects.json` → rendered client-side (bilingual text) |
 | Curated registry for selected local projects | `featured-projects.json` |
 | Publish script | `scripts/publish-portfolio.mjs` |
 | Agent manual | `AGENTS.md` (read this first if you are an AI agent) |
+
+Card text (`title`, `description`, `links[].label`) must be
+`{ "en": "...", "de": "..." }` objects; `tags`, `icon`, `image` and URLs stay
+language-neutral. See `AGENTS.md` for the full schema.
 
 ## Publishing a selected local project
 

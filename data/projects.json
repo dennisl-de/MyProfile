@@ -2,8 +2,14 @@
   "core": [
     {
       "id": "dbscan-numpy",
-      "title": "DBSCAN Clustering in NumPy",
-      "description": "Creation and evaluation of a spatial clustering model built from scratch in NumPy — including data processing and a faithful implementation of the DBSCAN algorithm, adapted from the original paper by Ester et al. (1996).",
+      "title": {
+        "en": "DBSCAN Clustering in NumPy",
+        "de": "DBSCAN-Clustering in NumPy"
+      },
+      "description": {
+        "en": "Creation and evaluation of a spatial clustering model built from scratch in NumPy — including data processing and a faithful implementation of the DBSCAN algorithm, adapted from the original paper by Ester et al. (1996).",
+        "de": "Erstellung und Evaluation eines räumlichen Clustering-Modells von Grund auf in NumPy — inklusive Datenverarbeitung und einer originalgetreuen Umsetzung des DBSCAN-Algorithmus nach dem Originalpapier von Ester et al. (1996)."
+      },
       "tags": [
         "Python",
         "NumPy",
@@ -14,15 +20,24 @@
       "image": "images/DBSCAN.JPG",
       "links": [
         {
-          "label": "View Notebook",
+          "label": {
+            "en": "View Notebook",
+            "de": "Notebook ansehen"
+          },
           "url": "https://github.com/Dennis9699/MyProfile/blob/main/Clustering_project/DBSCAN_Dennis_Linnert.ipynb"
         }
       ]
     },
     {
       "id": "nlp-bengio-reimplementation",
-      "title": "NLP Reimplementation in PyTorch",
-      "description": "Reimplementation of Bengio et al. (2003), “A Neural Probabilistic Language Model” — building the neural network in PyTorch and comparing it against classical n-gram models.",
+      "title": {
+        "en": "NLP Reimplementation in PyTorch",
+        "de": "NLP-Reimplementierung in PyTorch"
+      },
+      "description": {
+        "en": "Reimplementation of Bengio et al. (2003), “A Neural Probabilistic Language Model” — building the neural network in PyTorch and comparing it against classical n-gram models.",
+        "de": "Reimplementierung von Bengio et al. (2003), „A Neural Probabilistic Language Model“ — Aufbau des neuronalen Netzes in PyTorch und Vergleich mit klassischen N-Gramm-Modellen."
+      },
       "tags": [
         "Python",
         "PyTorch",
@@ -33,15 +48,24 @@
       "image": "images/NN.jpg",
       "links": [
         {
-          "label": "View Notebook",
+          "label": {
+            "en": "View Notebook",
+            "de": "Notebook ansehen"
+          },
           "url": "https://github.com/Dennis9699/MyProfile/blob/main/NLP_project/Bengio%20et%20al.%20(2003)%20Reimplementation.ipynb"
         }
       ]
     },
     {
       "id": "ai-tutoring-platform",
-      "title": "AI-Powered Tutoring Platform",
-      "description": "A Java web service (Maven, RESTful HTTP) for an AI tutoring platform powered by OpenAI's ChatGPT — API endpoints designed and tested with Postman.",
+      "title": {
+        "en": "AI-Powered Tutoring Platform",
+        "de": "KI-gestützte Tutoring-Plattform"
+      },
+      "description": {
+        "en": "A Java web service (Maven, RESTful HTTP) for an AI tutoring platform powered by OpenAI's ChatGPT — API endpoints designed and tested with Postman.",
+        "de": "Ein Java-Webservice (Maven, RESTful HTTP) für eine KI-Tutoring-Plattform auf Basis von OpenAIs ChatGPT — API-Endpunkte entworfen und mit Postman getestet."
+      },
       "tags": [
         "Java",
         "Maven",
@@ -52,15 +76,24 @@
       "image": "images/API.JPG",
       "links": [
         {
-          "label": "View Project",
+          "label": {
+            "en": "View Project",
+            "de": "Projekt ansehen"
+          },
           "url": "https://github.com/Dennis9699/MyProfile/tree/main/AI_tutoring_platform"
         }
       ]
     },
     {
       "id": "cyber-security-threat-detection",
-      "title": "Cyber-Security Threat Detection",
-      "description": "GenAI-driven generation of Data Flow Diagrams (DFDs) and detection of security threats with Random Forests and neural networks, deployed as an ML application using Streamlit.",
+      "title": {
+        "en": "Cyber-Security Threat Detection",
+        "de": "Erkennung von Cyber-Sicherheitsbedrohungen"
+      },
+      "description": {
+        "en": "GenAI-driven generation of Data Flow Diagrams (DFDs) and detection of security threats with Random Forests and neural networks, deployed as an ML application using Streamlit.",
+        "de": "GenAI-gestützte Erstellung von Data Flow Diagrams (DFDs) und Erkennung von Sicherheitsbedrohungen mit Random Forests und neuronalen Netzen, bereitgestellt als ML-Anwendung mit Streamlit."
+      },
       "tags": [
         "Python",
         "GenAI",
@@ -71,7 +104,10 @@
       "image": "images/RandomForest.jpg",
       "links": [
         {
-          "label": "View Project",
+          "label": {
+            "en": "View Project",
+            "de": "Projekt ansehen"
+          },
           "url": "https://github.com/Dennis9699/MyProfile/tree/main/threat_modeling_algorithm_app"
         }
       ]
