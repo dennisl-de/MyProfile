@@ -3,12 +3,12 @@
     {
       "id": "dbscan-numpy",
       "title": {
-        "en": "DBSCAN Clustering in NumPy",
-        "de": "DBSCAN-Clustering in NumPy"
+        "en": "DBSCAN Clustering from Scratch",
+        "de": "DBSCAN-Clustering von Grund auf"
       },
       "description": {
-        "en": "Creation and evaluation of a spatial clustering model built from scratch in NumPy — including data processing and a faithful implementation of the DBSCAN algorithm, adapted from the original paper by Ester et al. (1996).",
-        "de": "Erstellung und Evaluation eines räumlichen Clustering-Modells von Grund auf in NumPy — inklusive Datenverarbeitung und einer originalgetreuen Umsetzung des DBSCAN-Algorithmus nach dem Originalpapier von Ester et al. (1996)."
+        "en": "Implemented density-based spatial clustering purely in NumPy: neighborhood search, core and border expansion, and outlier detection directly from Ester et al. (1996) without ML libraries.",
+        "de": "Eigenständige Umsetzung von dichtebasiertem Clustering in reinem NumPy: Nachbarschaftssuche, Kern- und Randpunkt-Expansion sowie Ausreißererkennung direkt nach Ester et al. (1996) ohne ML-Bibliotheken."
       },
       "tags": [
         "Python",
@@ -16,8 +16,9 @@
         "Clustering",
         "From Scratch"
       ],
+      "craft": "handcoded",
       "icon": "layers",
-      "image": "images/DBSCAN.JPG",
+      "image": "images/projects/dbscan-numpy.svg",
       "links": [
         {
           "label": {
@@ -31,12 +32,12 @@
     {
       "id": "nlp-bengio-reimplementation",
       "title": {
-        "en": "NLP Reimplementation in PyTorch",
-        "de": "NLP-Reimplementierung in PyTorch"
+        "en": "Neural Probabilistic Language Model (Bengio 2003)",
+        "de": "Neuronales Sprachmodell (Bengio 2003)"
       },
       "description": {
-        "en": "Reimplementation of Bengio et al. (2003), “A Neural Probabilistic Language Model” — building the neural network in PyTorch and comparing it against classical n-gram models.",
-        "de": "Reimplementierung von Bengio et al. (2003), „A Neural Probabilistic Language Model“ — Aufbau des neuronalen Netzes in PyTorch und Vergleich mit klassischen N-Gramm-Modellen."
+        "en": "Paper-to-code reimplementation of Bengio et al. (2003) in PyTorch with learned word embeddings, hidden tanh projection, and perplexity benchmarks against classical n-gram baselines.",
+        "de": "Originalgetreue Paper-Reimplementierung von Bengio et al. (2003) in PyTorch mit trainierten Word-Embeddings, Hidden-Layer-Projektion und Perplexity-Vergleich gegen klassische N-Gramm-Modelle."
       },
       "tags": [
         "Python",
@@ -44,8 +45,9 @@
         "NLP",
         "Deep Learning"
       ],
+      "craft": "handcoded",
       "icon": "message",
-      "image": "images/NN.jpg",
+      "image": "images/projects/nlp-bengio.svg",
       "links": [
         {
           "label": {
@@ -59,12 +61,12 @@
     {
       "id": "ai-tutoring-platform",
       "title": {
-        "en": "AI-Powered Tutoring Platform",
-        "de": "KI-gestützte Tutoring-Plattform"
+        "en": "AI-Powered Tutoring REST Service",
+        "de": "KI-gestützter Tutoring-REST-Service"
       },
       "description": {
-        "en": "A Java web service (Maven, RESTful HTTP) for an AI tutoring platform powered by OpenAI's ChatGPT — API endpoints designed and tested with Postman.",
-        "de": "Ein Java-Webservice (Maven, RESTful HTTP) für eine KI-Tutoring-Plattform auf Basis von OpenAIs ChatGPT — API-Endpunkte entworfen und mit Postman getestet."
+        "en": "Designed and built a modular Java REST API (Maven, HTTP) managing students, courses, enrollments, and context-aware OpenAI tutoring sessions, tested end-to-end with Postman.",
+        "de": "Entwurf und Implementierung einer modularen Java-REST-API (Maven, HTTP) für Studierende, Kurse, Einschreibungen und kontextbasierte OpenAI-Tutoring-Sessions, End-to-End mit Postman getestet."
       },
       "tags": [
         "Java",
@@ -72,8 +74,9 @@
         "REST API",
         "OpenAI"
       ],
+      "craft": "handcoded",
       "icon": "graduation",
-      "image": "images/API.JPG",
+      "image": "images/projects/ai-tutoring-api.svg",
       "links": [
         {
           "label": {
@@ -87,21 +90,22 @@
     {
       "id": "cyber-security-threat-detection",
       "title": {
-        "en": "Cyber-Security Threat Detection",
-        "de": "Erkennung von Cyber-Sicherheitsbedrohungen"
+        "en": "DFD Generation and ML Threat Detection",
+        "de": "DFD-Generierung und ML-Bedrohungserkennung"
       },
       "description": {
-        "en": "GenAI-driven generation of Data Flow Diagrams (DFDs) and detection of security threats with Random Forests and neural networks, deployed as an ML application using Streamlit.",
-        "de": "GenAI-gestützte Erstellung von Data Flow Diagrams (DFDs) und Erkennung von Sicherheitsbedrohungen mit Random Forests und neuronalen Netzen, bereitgestellt als ML-Anwendung mit Streamlit."
+        "en": "Combined GenAI-generated Data Flow Diagrams with Random Forest and neural-network classifiers to score architectural security threats, deployed as an interactive Streamlit app.",
+        "de": "Kombination aus GenAI-erzeugten Data Flow Diagrams und Klassifikatoren (Random Forest und neuronale Netze) zur Bewertung von Sicherheitsrisiken, bereitgestellt als interaktive Streamlit-App."
       },
       "tags": [
         "Python",
-        "GenAI",
         "Random Forest",
+        "Neural Nets",
         "Streamlit"
       ],
+      "craft": "handcoded",
       "icon": "shield",
-      "image": "images/RandomForest.jpg",
+      "image": "images/projects/threat-detection.svg",
       "links": [
         {
           "label": {

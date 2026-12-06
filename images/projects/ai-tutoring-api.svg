@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Java RESTful AI tutoring web service architecture">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5c564c"/>
+    </marker>
+    <marker id="a2g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#237a35"/>
+    </marker>
+  </defs>
+  <rect width="640" height="400" fill="#f3ede2"/>
+  <rect x="32" y="28" width="576" height="344" rx="10" fill="#faf6ef" stroke="#e4dccd" stroke-width="1.2"/>
+
+  <!-- Left: Client / Postman -->
+  <g font-family="ui-monospace, monospace">
+    <rect x="52" y="132" width="114" height="104" rx="8" fill="#fffdf8" stroke="#d5c9b3" stroke-width="1.3"/>
+    <text x="109" y="160" font-size="10" fill="#5c564c" text-anchor="middle" letter-spacing="1">CLIENT</text>
+    <text x="109" y="186" font-size="12" font-weight="600" fill="#23201b" text-anchor="middle">HTTP / JSON</text>
+    <text x="109" y="210" font-size="10" fill="#237a35" text-anchor="middle">Postman Tests</text>
+  </g>
+
+  <!-- Center: Java REST Endpoints -->
+  <g font-family="ui-monospace, monospace">
+    <rect x="206" y="64" width="212" height="240" rx="8" fill="#fffdf8" stroke="#23201b" stroke-width="1.3"/>
+    <rect x="206" y="64" width="212" height="30" rx="8" fill="#f3ede2"/>
+    <line x1="206" y1="94" x2="418" y2="94" stroke="#e4dccd"/>
+    <text x="312" y="83" font-size="10.5" font-weight="600" fill="#23201b" text-anchor="middle" letter-spacing="0.8">JAVA REST SERVICE (MAVEN)</text>
+
+    <!-- Endpoint rows -->
+    <g font-size="10.5">
+      <rect x="220" y="108" width="40" height="20" rx="4" fill="#e7f3e9"/>
+      <text x="240" y="122" fill="#237a35" font-weight="600" text-anchor="middle">GET</text>
+      <text x="268" y="122" fill="#23201b">/students</text>
+
+      <rect x="220" y="144" width="40" height="20" rx="4" fill="#e7f3e9"/>
+      <text x="240" y="158" fill="#237a35" font-weight="600" text-anchor="middle">GET</text>
+      <text x="268" y="158" fill="#23201b">/courses</text>
+
+      <rect x="220" y="180" width="40" height="20" rx="4" fill="#f3ede2" stroke="#d5c9b3"/>
+      <text x="240" y="194" fill="#23201b" font-weight="600" text-anchor="middle">POST</text>
+      <text x="268" y="194" fill="#23201b">/enrollments</text>
+
+      <rect x="220" y="216" width="40" height="20" rx="4" fill="#237a35"/>
+      <text x="240" y="230" fill="#fffdf8" font-weight="600" text-anchor="middle">POST</text>
+      <text x="268" y="230" fill="#237a35" font-weight="600">/tutor/ask</text>
+    </g>
+
+    <!-- Domain entities strip -->
+    <line x1="220" y1="254" x2="404" y2="254" stroke="#e4dccd"/>
+    <text x="312" y="274" font-size="9.5" fill="#5c564c" text-anchor="middle">Student · Course · Enrollment</text>
+    <text x="312" y="290" font-size="9.5" fill="#5c564c" text-anchor="middle">Conversation · ConversationItem</text>
+  </g>
+
+  <!-- Right Top: OpenAI API -->
+  <g font-family="ui-monospace, monospace">
+    <rect x="462" y="88" width="126" height="84" rx="8" fill="#e7f3e9" stroke="#2f9e44" stroke-width="1.3"/>
+    <text x="525" y="114" font-size="10" fill="#237a35" text-anchor="middle" letter-spacing="1">LLM ENGINE</text>
+    <text x="525" y="138" font-size="12" font-weight="600" fill="#23201b" text-anchor="middle">OpenAI API</text>
+    <text x="525" y="158" font-size="9.5" fill="#237a35" text-anchor="middle">Context Prompting</text>
+  </g>
+
+  <!-- Right Bottom: Domain Store -->
+  <g font-family="ui-monospace, monospace">
+    <rect x="462" y="200" width="126" height="84" rx="8" fill="#fffdf8" stroke="#d5c9b3" stroke-width="1.3"/>
+    <text x="525" y="226" font-size="10" fill="#5c564c" text-anchor="middle" letter-spacing="1">PERSISTENCE</text>
+    <text x="525" y="250" font-size="12" font-weight="600" fill="#23201b" text-anchor="middle">Domain State</text>
+    <text x="525" y="270" font-size="9.5" fill="#5c564c" text-anchor="middle">History &amp; Courses</text>
+  </g>
+
+  <!-- Connectors -->
+  <g fill="none" stroke-width="1.4">
+    <line x1="166" y1="184" x2="200" y2="184" stroke="#5c564c" marker-end="url(#a2)"/>
+    <path d="M 418 226 C 438 226, 438 130, 456 130" stroke="#237a35" marker-end="url(#a2g)"/>
+    <path d="M 418 244 L 456 244" stroke="#5c564c" marker-end="url(#a2)"/>
+  </g>
+
+  <!-- Footer -->
+  <g font-family="ui-monospace, 'Cascadia Code', monospace" font-size="11" fill="#5c564c">
+    <text x="52" y="350">4 REST RESOURCES · STATELESS HTTP</text>
+    <text x="588" y="350" text-anchor="end" fill="#237a35" font-weight="600">JAVA · MAVEN · REST API</text>
+  </g>
+</svg>

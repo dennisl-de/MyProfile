@@ -1,6 +1,7 @@
 /* Dennis Linnert — Portfolio
-   Vanilla JS, no dependencies. Navigation, scroll reveals, back-to-top and
-   language-aware project cards rendered from data/projects.json.
+   Vanilla JS, no dependencies. Navigation, scroll reveals, back-to-top,
+   language-aware project cards (with auto-filter once featured repos exist),
+   copy-email button, inline Formspree submission, and privacy dialog.
    The site is served from the /MyProfile/ subpath, so all paths stay relative. */
 (() => {
   "use strict";
@@ -118,14 +119,14 @@
     sections.forEach((section) => activeObserver.observe(section));
   }
 
-  /* ---------- Scroll reveal ---------- */
+  /* ---------- Scroll reveal (progressive enhancement) ---------- */
   const observeReveals = (root = document, stagger = false) => {
     const els = $$("[data-reveal]", root).filter(
       (el) => !el.classList.contains("is-visible")
     );
     if (!els.length) return;
 
-    if (!("IntersectionObserver" in window)) {
+    if (!("IntersectionObserver" in window) || reducedMotion) {
       els.forEach((el) => el.classList.add("is-visible"));
       return;
     }
@@ -152,6 +153,7 @@
 
   /* ---------- Project cards from data/projects.json ---------- */
   const grid = $("#projects-grid");
+  const filtersEl = $("#projects-filters");
 
   const escapeHtml = (value) =>
     String(value).replace(
@@ -166,6 +168,9 @@
         })[ch]
     );
 
+  const isSafeUrl = (url) =>
+    typeof url === "string" && /^https?:\/\//i.test(url.trim());
+
   const localized = (value, lang) => {
     if (value && typeof value === "object" && !Array.isArray(value)) {
       if (typeof value[lang] === "string" && value[lang].trim()) return value[lang];
@@ -174,20 +179,44 @@
     return value == null ? "" : String(value);
   };
 
-  const renderCard = (project, source, lang) => {
+  const renderCard = (project, source, lang, instantVisible) => {
     const title = localized(project.title, lang);
     const description = localized(project.description, lang);
+
+    const badgeText =
+      project.craft === "handcoded"
+        ? t("proj.badgeHandcoded")
+        : source === "featured"
+          ? t("proj.badgeFeatured")
+          : "";
+    const badgeKind = project.craft === "handcoded" ? "handcoded" : "featured";
+    const yearLabel = project.year ? String(project.year) : "";
+
+    const metaHtml =
+      badgeText || yearLabel
+        ? '<div class="project-meta">' +
+          (badgeText
+            ? '<span class="project-badge project-badge-' +
+              badgeKind +
+              '">' +
+              escapeHtml(badgeText) +
+              "</span>"
+            : "") +
+          (yearLabel ? '<span class="project-year">' + escapeHtml(yearLabel) + "</span>" : "") +
+          "</div>"
+        : "";
 
     const tags = (project.tags || [])
       .map((tag) => "<li>" + escapeHtml(tag) + "</li>")
       .join("");
 
     const links = (project.links || [])
+      .filter((link) => link && isSafeUrl(link.url))
       .map(
         (link) =>
           '<a href="' +
-          escapeHtml(link.url) +
-          '" target="_blank" rel="noopener">' +
+          escapeHtml(link.url.trim()) +
+          '" target="_blank" rel="noopener noreferrer">' +
           escapeHtml(localized(link.label, lang)) +
           icon("arrow") +
           "</a>"
@@ -195,19 +224,28 @@
       .join("");
 
     const article = document.createElement("article");
-    article.className = "project-card";
+    article.className = instantVisible ? "project-card is-visible" : "project-card";
     article.setAttribute("data-reveal", "");
-    article.setAttribute("data-source", escapeHtml(source));
+    article.setAttribute("data-source", source);
     article.innerHTML =
       '<div class="project-media">' +
       (project.image
-        ? '<img src="' + escapeHtml(project.image) + '" alt="" loading="lazy" />'
+        ? '<img src="' +
+          escapeHtml(project.image) +
+          '" alt="" loading="lazy" decoding="async" />'
         : "") +
-      '<div class="project-icon">' + icon(project.icon) + "</div>" +
+      '<div class="project-icon">' +
+      icon(project.icon) +
+      "</div>" +
       "</div>" +
       '<div class="project-body">' +
-      '<h3 class="project-title">' + escapeHtml(title) + "</h3>" +
-      '<p class="project-desc">' + escapeHtml(description) + "</p>" +
+      metaHtml +
+      '<h3 class="project-title">' +
+      escapeHtml(title) +
+      "</h3>" +
+      '<p class="project-desc">' +
+      escapeHtml(description) +
+      "</p>" +
       (tags ? '<ul class="project-tags">' + tags + "</ul>" : "") +
       (links ? '<div class="project-links">' + links + "</div>" : "") +
       "</div>";
@@ -220,8 +258,53 @@
 
   let projectsData = null;
   let projectsFailed = false;
+  let projectsInitialized = false;
+  let activeFilter = "all";
 
-  const renderProjects = () => {
+  const renderFilters = (featuredCount, coreCount) => {
+    if (!filtersEl) return;
+    if (featuredCount === 0 || coreCount === 0) {
+      filtersEl.hidden = true;
+      filtersEl.innerHTML = "";
+      activeFilter = "all";
+      return;
+    }
+
+    const tabs = [
+      { id: "all", label: t("proj.filterAll") + " (" + (featuredCount + coreCount) + ")" },
+      { id: "featured", label: t("proj.filterFeatured") + " (" + featuredCount + ")" },
+      { id: "core", label: t("proj.filterHandcoded") + " (" + coreCount + ")" },
+    ];
+
+    filtersEl.hidden = false;
+    filtersEl.innerHTML = tabs
+      .map(
+        (tab) =>
+          '<button type="button" class="filter-btn' +
+          (activeFilter === tab.id ? " is-active" : "") +
+          '" role="tab" aria-selected="' +
+          String(activeFilter === tab.id) +
+          '" data-filter="' +
+          tab.id +
+          '">' +
+          escapeHtml(tab.label) +
+          "</button>"
+      )
+      .join("");
+  };
+
+  if (filtersEl) {
+    filtersEl.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-filter]");
+      if (!btn) return;
+      const next = btn.getAttribute("data-filter");
+      if (!next || next === activeFilter) return;
+      activeFilter = next;
+      renderProjects(true);
+    });
+  }
+
+  const renderProjects = (instant = false) => {
     if (!grid) return;
     grid.innerHTML = "";
 
@@ -230,7 +313,7 @@
         grid.innerHTML =
           '<p class="projects-loading">' +
           escapeHtml(t("proj.error")) +
-          ' <a href="https://github.com/Dennis9699?tab=repositories" target="_blank" rel="noopener">' +
+          ' <a href="https://github.com/Dennis9699?tab=repositories" target="_blank" rel="noopener noreferrer">' +
           escapeHtml(t("proj.errorLink")) +
           "</a></p>";
       } else {
@@ -241,13 +324,29 @@
     }
 
     const lang = activeLang();
-    const core = Array.isArray(projectsData.core) ? projectsData.core : [];
     const featured = Array.isArray(projectsData.featured) ? projectsData.featured : [];
+    const core = Array.isArray(projectsData.core) ? projectsData.core : [];
 
-    core.forEach((project) => grid.appendChild(renderCard(project, "core", lang)));
-    featured.forEach((project) => grid.appendChild(renderCard(project, "featured", lang)));
+    renderFilters(featured.length, core.length);
 
-    observeReveals(grid, true);
+    /* Featured GitHub builds render first so new work always leads. */
+    const ordered = [];
+    if (activeFilter === "all" || activeFilter === "featured") {
+      featured.forEach((p) => ordered.push({ project: p, source: "featured" }));
+    }
+    if (activeFilter === "all" || activeFilter === "core") {
+      core.forEach((p) => ordered.push({ project: p, source: "core" }));
+    }
+
+    const instantVisible = instant || projectsInitialized;
+    ordered.forEach(({ project, source }) =>
+      grid.appendChild(renderCard(project, source, lang, instantVisible))
+    );
+
+    if (!projectsInitialized) {
+      projectsInitialized = true;
+      observeReveals(grid, true);
+    }
   };
 
   if (grid) {
@@ -258,16 +357,142 @@
       })
       .then((data) => {
         projectsData = data;
-        renderProjects();
+        renderProjects(false);
       })
       .catch(() => {
         projectsFailed = true;
-        renderProjects();
+        renderProjects(false);
       });
+  }
+
+  /* ---------- Copy email button ---------- */
+  const copyBtn = $("#copy-email");
+  let copyTimer = null;
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const email = copyBtn.getAttribute("data-copy-email");
+      if (!email) return;
+
+      let ok = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(email);
+          ok = true;
+        }
+      } catch (_) {
+        ok = false;
+      }
+
+      if (!ok) {
+        const tmp = document.createElement("textarea");
+        tmp.value = email;
+        tmp.setAttribute("readonly", "");
+        tmp.style.position = "fixed";
+        tmp.style.opacity = "0";
+        document.body.appendChild(tmp);
+        tmp.select();
+        try {
+          ok = document.execCommand("copy");
+        } catch (_) {
+          ok = false;
+        }
+        tmp.remove();
+      }
+
+      if (ok) {
+        copyBtn.textContent = t("contact.copied");
+        copyBtn.classList.add("is-copied");
+        window.clearTimeout(copyTimer);
+        copyTimer = window.setTimeout(() => {
+          copyBtn.textContent = t("contact.copy");
+          copyBtn.classList.remove("is-copied");
+        }, 2000);
+      }
+    });
+  }
+
+  /* ---------- Progressive inline Formspree submission ---------- */
+  const contactForm = $("#contact-form");
+  const formStatus = $("#form-status");
+  let formStatusKey = "";
+
+  const setFormStatus = (type, key) => {
+    if (!formStatus) return;
+    formStatusKey = key;
+    formStatus.hidden = !key;
+    formStatus.textContent = key ? t(key) : "";
+    formStatus.className = "form-status" + (type ? " is-" + type : "");
+  };
+
+  if (contactForm && "fetch" in window) {
+    contactForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const submitBtn = $('button[type="submit"]', contactForm);
+      const submitLabel = submitBtn ? $("[data-i18n]", submitBtn) : null;
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = t("contact.sending");
+      setFormStatus("", "");
+
+      try {
+        const response = await fetch(contactForm.action, {
+          method: "POST",
+          body: new FormData(contactForm),
+          headers: { Accept: "application/json" },
+        });
+        if (response.ok) {
+          contactForm.reset();
+          setFormStatus("success", "contact.success");
+        } else {
+          setFormStatus("error", "contact.error");
+        }
+      } catch (_) {
+        setFormStatus("error", "contact.error");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = t("contact.submit");
+      }
+    });
+  }
+
+  /* ---------- Privacy dialog ---------- */
+  const privacyOpen = $("#privacy-open");
+  const privacyDialog = $("#privacy-dialog");
+  const privacyClose = $("#privacy-close");
+
+  if (privacyOpen && privacyDialog) {
+    privacyOpen.addEventListener("click", () => {
+      if (typeof privacyDialog.showModal === "function") {
+        privacyDialog.showModal();
+      } else {
+        privacyDialog.setAttribute("open", "");
+      }
+    });
+    if (privacyClose) {
+      privacyClose.addEventListener("click", () => {
+        if (typeof privacyDialog.close === "function") {
+          privacyDialog.close();
+        } else {
+          privacyDialog.removeAttribute("open");
+        }
+      });
+    }
+    privacyDialog.addEventListener("click", (event) => {
+      if (event.target === privacyDialog && typeof privacyDialog.close === "function") {
+        privacyDialog.close();
+      }
+    });
   }
 
   document.addEventListener("langchange", () => {
     syncMenuLabel();
-    renderProjects();
+    renderProjects(true);
+    if (copyBtn && copyBtn.classList.contains("is-copied")) {
+      copyBtn.textContent = t("contact.copied");
+    }
+    if (formStatus && !formStatus.hidden && formStatusKey) {
+      formStatus.textContent = t(formStatusKey);
+    }
   });
 })();

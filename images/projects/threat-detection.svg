@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="DFD generation and ML threat detection pipeline">
+  <defs>
+    <marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5c564c"/>
+    </marker>
+    <marker id="a3g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#237a35"/>
+    </marker>
+  </defs>
+  <rect width="640" height="400" fill="#f3ede2"/>
+  <rect x="32" y="28" width="576" height="344" rx="10" fill="#faf6ef" stroke="#e4dccd" stroke-width="1.2"/>
+
+  <!-- Left zone: Generated DFD with Trust Boundary -->
+  <rect x="52" y="64" width="286" height="240" rx="8" fill="#fffdf8" stroke="#d5c9b3"/>
+  <text x="68" y="86" font-family="ui-monospace, monospace" font-size="10" fill="#5c564c" letter-spacing="1">DATA FLOW DIAGRAM (DFD)</text>
+
+  <!-- Trust boundary dashed box -->
+  <rect x="150" y="102" width="174" height="186" rx="8" fill="#e7f3e9" fill-opacity="0.45" stroke="#2f9e44" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="237" y="119" font-family="ui-monospace, monospace" font-size="9.5" fill="#237a35" text-anchor="middle" font-weight="600">TRUST BOUNDARY</text>
+
+  <!-- External Entity -->
+  <rect x="64" y="168" width="66" height="44" rx="4" fill="#faf6ef" stroke="#23201b" stroke-width="1.3"/>
+  <text x="97" y="194" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#23201b" text-anchor="middle">USER</text>
+
+  <!-- Process circle -->
+  <circle cx="212" cy="190" r="30" fill="#fffdf8" stroke="#237a35" stroke-width="1.6"/>
+  <text x="212" y="187" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#23201b" text-anchor="middle">API</text>
+  <text x="212" y="200" font-family="ui-monospace, monospace" font-size="8.5" fill="#5c564c" text-anchor="middle">PROCESS</text>
+
+  <!-- Data Store (parallel lines) -->
+  <g stroke="#23201b" stroke-width="1.3">
+    <line x1="258" y1="234" x2="312" y2="234"/>
+    <line x1="258" y1="264" x2="312" y2="264"/>
+  </g>
+  <text x="285" y="253" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#23201b" text-anchor="middle">STORE</text>
+
+  <!-- DFD flows -->
+  <g fill="none" stroke="#5c564c" stroke-width="1.3" marker-end="url(#a3)">
+    <line x1="130" y1="190" x2="177" y2="190"/>
+    <path d="M 232 214 L 254 244"/>
+  </g>
+
+  <!-- Arrow DFD -> Classifier -->
+  <line x1="338" y1="184" x2="376" y2="184" stroke="#237a35" stroke-width="1.5" marker-end="url(#a3g)"/>
+
+  <!-- Right zone: ML Threat Classifier -->
+  <rect x="382" y="64" width="206" height="240" rx="8" fill="#fffdf8" stroke="#23201b" stroke-width="1.3"/>
+  <text x="485" y="86" font-family="ui-monospace, monospace" font-size="10" fill="#237a35" text-anchor="middle" font-weight="600" letter-spacing="0.8">THREAT CLASSIFICATION</text>
+
+  <!-- Model badges -->
+  <rect x="398" y="102" width="82" height="26" rx="5" fill="#e7f3e9" stroke="#2f9e44"/>
+  <text x="439" y="119" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#237a35" text-anchor="middle">RandomForest</text>
+
+  <rect x="490" y="102" width="82" height="26" rx="5" fill="#f3ede2" stroke="#d5c9b3"/>
+  <text x="531" y="119" font-family="ui-monospace, monospace" font-size="9.5" font-weight="600" fill="#23201b" text-anchor="middle">Neural Net</text>
+
+  <!-- Threat category bars -->
+  <g font-family="ui-monospace, monospace" font-size="9.5" fill="#5c564c">
+    <text x="398" y="156">SPOOFING</text>
+    <rect x="398" y="163" width="174" height="8" rx="4" fill="#f3ede2"/>
+    <rect x="398" y="163" width="142" height="8" rx="4" fill="#237a35"/>
+
+    <text x="398" y="192">TAMPERING</text>
+    <rect x="398" y="199" width="174" height="8" rx="4" fill="#f3ede2"/>
+    <rect x="398" y="199" width="108" height="8" rx="4" fill="#2f9e44"/>
+
+    <text x="398" y="228">INFO DISCLOSURE</text>
+    <rect x="398" y="235" width="174" height="8" rx="4" fill="#f3ede2"/>
+    <rect x="398" y="235" width="128" height="8" rx="4" fill="#23201b" fill-opacity="0.72"/>
+
+    <text x="398" y="264">ELEVATION</text>
+    <rect x="398" y="271" width="174" height="8" rx="4" fill="#f3ede2"/>
+    <rect x="398" y="271" width="76" height="8" rx="4" fill="#5c564c" fill-opacity="0.6"/>
+  </g>
+
+  <!-- Footer -->
+  <g font-family="ui-monospace, 'Cascadia Code', monospace" font-size="11" fill="#5c564c">
+    <text x="52" y="350">GENAI DFD → ML RISK SCORING</text>
+    <text x="588" y="350" text-anchor="end" fill="#237a35" font-weight="600">PYTHON · RF · NN · STREAMLIT</text>
+  </g>
+</svg>

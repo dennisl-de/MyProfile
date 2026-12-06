@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Bengio 2003 neural probabilistic language model architecture">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#5c564c"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#237a35"/>
+    </marker>
+  </defs>
+  <rect width="640" height="400" fill="#f3ede2"/>
+  <rect x="32" y="28" width="576" height="344" rx="10" fill="#faf6ef" stroke="#e4dccd" stroke-width="1.2"/>
+
+  <!-- Column 1: Context tokens -->
+  <g font-family="ui-monospace, monospace" font-size="11">
+    <text x="92" y="68" fill="#5c564c" text-anchor="middle" letter-spacing="1">CONTEXT</text>
+    <rect x="52" y="92" width="80" height="36" rx="6" fill="#fffdf8" stroke="#d5c9b3"/>
+    <text x="92" y="114" fill="#23201b" text-anchor="middle" font-weight="600">w(t−3)</text>
+
+    <rect x="52" y="160" width="80" height="36" rx="6" fill="#fffdf8" stroke="#d5c9b3"/>
+    <text x="92" y="182" fill="#23201b" text-anchor="middle" font-weight="600">w(t−2)</text>
+
+    <rect x="52" y="228" width="80" height="36" rx="6" fill="#fffdf8" stroke="#d5c9b3"/>
+    <text x="92" y="250" fill="#23201b" text-anchor="middle" font-weight="600">w(t−1)</text>
+  </g>
+
+  <!-- Arrows 1 -> 2 -->
+  <g stroke="#5c564c" stroke-width="1.3" fill="none" marker-end="url(#arr)">
+    <line x1="132" y1="110" x2="174" y2="110"/>
+    <line x1="132" y1="178" x2="174" y2="178"/>
+    <line x1="132" y1="246" x2="174" y2="246"/>
+  </g>
+
+  <!-- Column 2: Shared Embedding Table C -->
+  <g font-family="ui-monospace, monospace" font-size="11">
+    <text x="230" y="68" fill="#237a35" text-anchor="middle" letter-spacing="1">LOOKUP C</text>
+    <rect x="180" y="84" width="100" height="190" rx="8" fill="#e7f3e9" stroke="#2f9e44" stroke-width="1.3"/>
+    <g fill="#fffdf8" stroke="#2f9e44" stroke-opacity="0.5">
+      <rect x="192" y="98" width="76" height="26" rx="4"/>
+      <rect x="192" y="166" width="76" height="26" rx="4"/>
+      <rect x="192" y="234" width="76" height="26" rx="4"/>
+    </g>
+    <text x="230" y="115" fill="#237a35" text-anchor="middle" font-weight="600">C(w_t−3)</text>
+    <text x="230" y="183" fill="#237a35" text-anchor="middle" font-weight="600">C(w_t−2)</text>
+    <text x="230" y="251" fill="#237a35" text-anchor="middle" font-weight="600">C(w_t−1)</text>
+    <text x="230" y="148" fill="#237a35" text-anchor="middle" font-size="10">shared |V|×m</text>
+  </g>
+
+  <!-- Arrows 2 -> 3 (concat into tanh hidden) -->
+  <g stroke="#5c564c" stroke-width="1.3" fill="none" marker-end="url(#arr)">
+    <path d="M 280 110 C 304 110, 304 156, 330 156"/>
+    <line x1="280" y1="178" x2="330" y2="178"/>
+    <path d="M 280 246 C 304 246, 304 200, 330 200"/>
+  </g>
+
+  <!-- Direct skip connection Wx (Bengio Eq. 1) -->
+  <path d="M 230 274 C 230 306, 488 306, 488 264" fill="none" stroke="#237a35" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#arr-g)"/>
+  <rect x="330" y="292" width="96" height="20" rx="4" fill="#faf6ef" stroke="#d5c9b3"/>
+  <text x="378" y="306" font-family="ui-monospace, monospace" font-size="10" fill="#237a35" text-anchor="middle">direct W·x</text>
+
+  <!-- Column 3: Hidden tanh layer -->
+  <g font-family="ui-monospace, monospace" font-size="11">
+    <text x="382" y="68" fill="#5c564c" text-anchor="middle" letter-spacing="1">HIDDEN</text>
+    <rect x="336" y="118" width="92" height="120" rx="8" fill="#fffdf8" stroke="#23201b" stroke-width="1.3"/>
+    <text x="382" y="168" fill="#23201b" text-anchor="middle" font-weight="600" font-size="13">tanh</text>
+    <text x="382" y="190" fill="#5c564c" text-anchor="middle" font-size="10">d + H·x</text>
+    <!-- Mini activation dots -->
+    <g fill="#237a35" fill-opacity="0.75">
+      <circle cx="358" cy="214" r="3.5"/>
+      <circle cx="374" cy="214" r="3.5"/>
+      <circle cx="390" cy="214" r="3.5"/>
+      <circle cx="406" cy="214" r="3.5"/>
+    </g>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="428" y1="178" x2="466" y2="178" stroke="#5c564c" stroke-width="1.3" marker-end="url(#arr)"/>
+
+  <!-- Column 4: Softmax output distribution -->
+  <g font-family="ui-monospace, monospace" font-size="11">
+    <text x="530" y="68" fill="#237a35" text-anchor="middle" letter-spacing="1">SOFTMAX</text>
+    <rect x="472" y="92" width="116" height="168" rx="8" fill="#fffdf8" stroke="#d5c9b3"/>
+    <text x="530" y="114" fill="#23201b" text-anchor="middle" font-weight="600">P(w_t | ctx)</text>
+
+    <!-- Probability bars -->
+    <rect x="486" y="132" width="26" height="10" rx="3" fill="#d5c9b3"/>
+    <rect x="486" y="152" width="84" height="12" rx="3" fill="#237a35"/>
+    <rect x="486" y="174" width="46" height="10" rx="3" fill="#2f9e44" fill-opacity="0.55"/>
+    <rect x="486" y="194" width="18" height="10" rx="3" fill="#d5c9b3"/>
+    <rect x="486" y="214" width="32" height="10" rx="3" fill="#d5c9b3"/>
+    <text x="530" y="246" fill="#5c564c" text-anchor="middle" font-size="10">vs. n-gram PPL</text>
+  </g>
+
+  <!-- Footer legend -->
+  <g font-family="ui-monospace, 'Cascadia Code', monospace" font-size="11" fill="#5c564c">
+    <text x="52" y="350">y = b + Wx + U·tanh(d + Hx)</text>
+    <text x="588" y="350" text-anchor="end" fill="#237a35" font-weight="600">BENGIO ET AL. (2003) · PYTORCH</text>
+  </g>
+</svg>
