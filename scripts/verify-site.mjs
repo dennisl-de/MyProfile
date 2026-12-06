@@ -121,7 +121,7 @@ check("Relative paths & exact-case asset existence in index.html", () => {
   }
   assert(existsExactCase("images/og-card.png"), "Missing OpenGraph card: images/og-card.png");
   assert(
-    html.includes('property="og:image" content="https://dennis9699.github.io/MyProfile/images/og-card.png"'),
+    html.includes('property="og:image" content="https://dennisl-de.github.io/MyProfile/images/og-card.png"'),
     "og:image meta tag missing or mismatched"
   );
 });

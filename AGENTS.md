@@ -1,7 +1,7 @@
 # AGENTS.md — Operating manual for AI agents
 
 This is the repository for Dennis Linnert's portfolio site, live at
-**https://dennis9699.github.io/MyProfile/**. Any AI agent (or human) picking up
+**https://dennisl-de.github.io/MyProfile/**. Any AI agent (or human) picking up
 work here should follow this file. It supersedes chat history.
 
 ## What this repo is
@@ -84,7 +84,7 @@ automatically appears above the grid. Card fields:
   "links": [
     {
       "label": { "en": "View Code", "de": "Code ansehen" },
-      "url": "https://github.com/Dennis9699/my-project"
+      "url": "https://github.com/dennisl-de/my-project"
     }
   ]
 }
@@ -106,7 +106,7 @@ To add any public GitHub repository to the site:
 
 1. Scaffold directly from GitHub (or edit `featured-projects.json` manually):
    ```sh
-   node scripts/publish-portfolio.mjs --add https://github.com/Dennis9699/my-project
+   node scripts/publish-portfolio.mjs --add https://github.com/dennisl-de/my-project
    ```
 2. Replace the `TODO(DE)` German description in `featured-projects.json` and
    optionally add a repo-relative screenshot/diagram under `images/projects/`.

@@ -313,7 +313,7 @@
         grid.innerHTML =
           '<p class="projects-loading">' +
           escapeHtml(t("proj.error")) +
-          ' <a href="https://github.com/Dennis9699?tab=repositories" target="_blank" rel="noopener noreferrer">' +
+          ' <a href="https://github.com/dennisl-de?tab=repositories" target="_blank" rel="noopener noreferrer">' +
           escapeHtml(t("proj.errorLink")) +
           "</a></p>";
       } else {

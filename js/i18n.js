@@ -9,9 +9,9 @@
 
   const dict = {
     en: {
-      "meta.title": "Dennis Linnert | AI Systems, Digitalization & Data Analytics",
+      "meta.title": "Dennis Linnert | Data Analytics, AI & Digitalization",
       "meta.description":
-        "Dennis Linnert, Data Analyst and AI Builder (M.Sc.). Grounded in BI, analytics engineering, and applied machine learning, actively building practical AI systems and digitalization solutions in Germany.",
+        "Dennis Linnert, Data Analyst (M.Sc. AI & Data Analytics). Strong foundation in data analytics, BI, and applied machine learning, bringing modern AI and digitalization solutions into everyday practice.",
 
       skip: "Skip to content",
       "nav.primary": "Primary",
@@ -25,12 +25,12 @@
       "nav.menuClose": "Close menu",
       "lang.switch": "Switch to German",
 
-      "hero.kicker": "AI, Digitalization & Data Analytics",
+      "hero.kicker": "Data Analytics, AI & Digitalization",
       "hero.aria": "Introduction",
-      "hero.title": "Hi, I’m Dennis. I turn data into <em>decisions</em> and practical AI.",
+      "hero.title": "Hi, I’m Dennis.<br />I create real <em>value</em> from data and AI.",
       "hero.intro":
-        "With a strong foundation in data analytics, BI, and applied machine learning, I am now actively building in the AI space: practical AI tools, automated workflows, and hands-on digitalization solutions in Germany.",
-      "hero.availability": "Building AI systems, analytics & digitalization projects",
+        "With a strong foundation in data analytics, BI, and applied machine learning, I help bring modern AI and digitalization solutions into everyday practice in a pragmatic, clear way. My focus is creating real value.",
+      "hero.availability": "Open to AI, analytics & digitalization projects",
       "hero.ctaProjects": "View projects",
       "hero.ctaContact": "Get in touch",
       "hero.portraitAlt": "Portrait of Dennis Linnert",
@@ -38,29 +38,29 @@
       "marquee.label": "Tools and technologies I work with",
 
       "about.kicker": "About",
-      "about.title": "From solid data foundations to practical AI",
+      "about.title": "From solid data foundations to real value",
       "about.p1":
-        "My background is built on <strong>data analytics</strong>, <strong>business intelligence</strong>, <strong>applied machine learning</strong>, and <strong>econometrics</strong>. Today I take that foundation further and actively build in the modern AI ecosystem, turning new AI capabilities into reliable software and workflows that drive real digitalization in Germany.",
+        "My foundation is built on <strong>data analytics</strong>, <strong>business intelligence</strong>, <strong>applied machine learning</strong>, and <strong>econometrics</strong>. I focus on connecting these fundamentals with modern AI and digitalization solutions that work in everyday practice, especially where digitalization in Germany and Europe can move forward concretely.",
       "about.p2":
-        "Whether it is modernizing data workflows, building a practical AI prototype, or collaborating on digitalization projects in Germany: feel free to reach out.",
+        "Whether you want to modernize data workflows, explore pragmatic AI use cases, or collaborate on digitalization projects: feel free to reach out.",
       "about.focusLabel": "Focus areas",
-      "about.focus1": "AI Building",
-      "about.focus2": "Digitalization (DE)",
-      "about.focus3": "Applied Machine Learning",
-      "about.focus4": "Analytics Engineering",
-      "about.focus5": "Data Pipelines & BI",
+      "about.focus1": "AI & Digitalization",
+      "about.focus2": "Applied Machine Learning",
+      "about.focus3": "Analytics Engineering",
+      "about.focus4": "Data Pipelines & BI",
+      "about.focus5": "Econometrics",
       "about.currentLabel": "Currently",
       "about.currentAria": "Current position",
       "about.currentRole": "Data Analyst",
       "about.currentCompany": "Netze BW GmbH",
       "about.currentText":
-        "Building and optimizing Databricks pipelines, SQL data models, Power BI reporting, and operationalized ML workflows in production, while expanding into applied AI and digitalization projects.",
+        "Working on Databricks pipelines, SQL data models, Power BI reporting, and operationalized ML workflows in production, with a strong interest in pragmatic AI and digitalization.",
 
       "pillars.aria": "Core focus areas",
       "pillars.p1.kicker": "01 · AI & Digitalization",
-      "pillars.p1.title": "AI Systems and Digitalization",
+      "pillars.p1.title": "Practical AI and Digitalization",
       "pillars.p1.text":
-        "Actively building practical AI applications, automated workflows, and modern digital tools that solve real operational bottlenecks in Germany.",
+        "Pragmatic use of modern AI tools, purposeful automation, and understandable digitalization solutions that create tangible everyday value.",
       "pillars.p2.kicker": "02 · Analytics & BI",
       "pillars.p2.title": "Data Pipelines and Analytics",
       "pillars.p2.text":
@@ -155,9 +155,9 @@
     },
 
     de: {
-      "meta.title": "Dennis Linnert | KI-Systeme, Digitalisierung & Datenanalyse",
+      "meta.title": "Dennis Linnert | Datenanalyse, KI & Digitalisierung",
       "meta.description":
-        "Dennis Linnert, Data Analyst und AI Builder (M.Sc.). Starkes Fundament in BI, Datenanalyse und angewandtem Machine Learning, aktuell im aktiven Aufbau von KI-Lösungen und Digitalisierung in Deutschland.",
+        "Dennis Linnert, Data Analyst (M.Sc. AI & Data Analytics). Starke Basis in Datenanalyse, BI und angewandtem Machine Learning, um moderne KI- und Digitalisierungslösungen pragmatisch in die Praxis zu bringen.",
 
       skip: "Zum Inhalt springen",
       "nav.primary": "Hauptnavigation",
@@ -171,12 +171,12 @@
       "nav.menuClose": "Menü schließen",
       "lang.switch": "Auf Englisch umschalten",
 
-      "hero.kicker": "KI, Digitalisierung & Datenanalyse",
+      "hero.kicker": "Datenanalyse, KI & Digitalisierung",
       "hero.aria": "Einleitung",
-      "hero.title": "Hi, ich bin Dennis. Ich mache aus Daten <em>Entscheidungen</em> und echte KI-Systeme.",
+      "hero.title": "Hi, ich bin Dennis.<br />Ich schaffe echten <em>Mehrwert</em> aus Daten und KI.",
       "hero.intro":
-        "Mit einer starken Basis in Datenanalyse, BI und angewandtem Machine Learning baue ich aktuell gezielt in der KI-Welt auf: praxisnahe KI-Tools, automatisierte Workflows und konkrete Digitalisierungslösungen für Deutschland.",
-      "hero.availability": "Fokus auf KI-Aufbau, Analytics & Digitalisierungsprojekte",
+        "Mit einer starken Basis in Datenanalyse, BI und angewandtem Machine Learning helfe ich dabei, moderne KI- und Digitalisierungslösungen pragmatisch und verständlich in die Praxis zu bringen. Mein Ziel ist es, echten Mehrwert zu schaffen.",
+      "hero.availability": "Offen für KI-, Analytics- & Digitalisierungsprojekte",
       "hero.ctaProjects": "Projekte ansehen",
       "hero.ctaContact": "Kontakt aufnehmen",
       "hero.portraitAlt": "Porträt von Dennis Linnert",
@@ -184,29 +184,29 @@
       "marquee.label": "Tools und Technologien, mit denen ich arbeite",
 
       "about.kicker": "Über mich",
-      "about.title": "Von starken Datengrundlagen zu praktischer KI",
+      "about.title": "Von starken Datengrundlagen zu echtem Mehrwert",
       "about.p1":
-        "Meine Basis liegt in <strong>Datenanalyse</strong>, <strong>Business Intelligence</strong>, <strong>angewandtem Machine Learning</strong> und <strong>Ökonometrie</strong>. Heute baue ich auf genau diesem Fundament aktiv in der modernen KI-Welt auf: weg von bloßen Demos, hin zu verlässlichen KI-Anwendungen und Workflows, die echte Digitalisierung in Deutschland voranbringen.",
+        "Meine Basis liegt in <strong>Datenanalyse</strong>, <strong>Business Intelligence</strong>, <strong>angewandtem Machine Learning</strong> und <strong>Ökonometrie</strong>. Mir geht es darum, diese Grundlagen mit modernen KI- und Digitalisierungslösungen zu verbinden und verständlich in die Praxis zu bringen. Besonders reizt mich, Digitalisierung in Deutschland und Europa konkret voranzubringen.",
       "about.p2":
-        "Ob moderne Daten-Workflows, ein konkreter KI-Prototyp oder gemeinsame Digitalisierungsprojekte in Deutschland: Melde dich gerne für einen Austausch oder eine Zusammenarbeit.",
+        "Ob moderne Daten-Workflows, sinnvolle KI-Anwendungsfälle oder gemeinsame Digitalisierungsprojekte: Melde dich gerne für einen Austausch oder eine Zusammenarbeit.",
       "about.focusLabel": "Schwerpunkte",
-      "about.focus1": "KI-Aufbau",
-      "about.focus2": "Digitalisierung (DE)",
-      "about.focus3": "Angewandtes ML",
-      "about.focus4": "Analytics Engineering",
-      "about.focus5": "Datenpipelines & BI",
+      "about.focus1": "KI & Digitalisierung",
+      "about.focus2": "Angewandtes ML",
+      "about.focus3": "Analytics Engineering",
+      "about.focus4": "Datenpipelines & BI",
+      "about.focus5": "Ökonometrie",
       "about.currentLabel": "Aktuell",
       "about.currentAria": "Aktuelle Position",
       "about.currentRole": "Data Analyst",
       "about.currentCompany": "Netze BW GmbH",
       "about.currentText":
-        "Aufbau und Optimierung von Databricks-Pipelines, SQL-Datenmodellen, Power-BI-Reporting und operationalisiertem ML im Produktivbetrieb, ergänzt durch eigene KI- und Digitalisierungsprojekte.",
+        "Arbeit an Databricks-Pipelines, SQL-Datenmodellen, Power-BI-Reporting und operationalisiertem ML im Produktivbetrieb, mit starkem Fokus auf praxisnahe KI und Digitalisierung.",
 
       "pillars.aria": "Kernkompetenzen",
       "pillars.p1.kicker": "01 · KI & Digitalisierung",
-      "pillars.p1.title": "KI-Systeme und Digitalisierung",
+      "pillars.p1.title": "KI und Digitalisierung in der Praxis",
       "pillars.p1.text":
-        "Aktiver Aufbau praxisnaher KI-Anwendungen, automatisierter Workflows und moderner Softwarelösungen, die echte Digitalisierung in Deutschland voranbringen.",
+        "Pragmatischer Einsatz moderner KI-Tools, sinnvolle Automatisierung und verständliche Digitalisierungslösungen mit klarem Mehrwert im Alltag.",
       "pillars.p2.kicker": "02 · Analytics & BI",
       "pillars.p2.title": "Datenpipelines und Analytics",
       "pillars.p2.text":

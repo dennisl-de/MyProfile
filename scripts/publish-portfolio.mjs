@@ -34,7 +34,7 @@ const fail = (msg) => {
   process.exit(1);
 };
 
-const DEFAULT_GITHUB_OWNER = "Dennis9699";
+const DEFAULT_GITHUB_OWNER = "dennisl-de";
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const registryPath = join(repoRoot, "featured-projects.json");
 const dataPath = join(repoRoot, "data", "projects.json");
@@ -440,7 +440,7 @@ if (doPush) {
   git(["commit", "-m", "feat: update featured portfolio projects"]);
   git(["push"]);
   log("\u2713 Pushed to main — GitHub Pages will rebuild automatically (usually < 1 min).");
-  log("  Check: https://dennis9699.github.io/MyProfile/");
+  log("  Check: https://dennisl-de.github.io/MyProfile/");
 } else {
   log("Not pushed. Run with --push to commit and deploy, or commit manually.");
 }
