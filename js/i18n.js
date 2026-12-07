@@ -116,6 +116,7 @@
       "proj.filterHandcoded": "Hand-coded · Pre-AI",
       "proj.badgeHandcoded": "Hand-coded · Pre-AI",
       "proj.badgeFeatured": "Featured Build",
+      "proj.badgeAi": "Built with AI",
 
       "skills.kicker": "Skills",
       "skills.title": "Skills and tools",
@@ -263,6 +264,7 @@
       "proj.filterHandcoded": "Handcodiert · Ohne KI",
       "proj.badgeHandcoded": "Handcodiert · Ohne KI",
       "proj.badgeFeatured": "Aktuelles Projekt",
+      "proj.badgeAi": "Mit KI erstellt",
 
       "skills.kicker": "Skills",
       "skills.title": "Skills und Tools",

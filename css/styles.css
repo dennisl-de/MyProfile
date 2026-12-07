@@ -999,6 +999,20 @@ section[id] {
   border: 1px solid var(--line-strong);
   color: var(--ink-soft);
 }
+.project-badge-ai {
+  gap: 6px;
+  background: var(--paper-2);
+  border: 1px solid var(--line-strong);
+  color: var(--accent-deep);
+}
+.project-badge-ai::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: var(--accent-tint);
+}
 .project-badge-featured {
   background: var(--accent-tint);
   border: 1px solid rgba(47, 158, 68, 0.32);

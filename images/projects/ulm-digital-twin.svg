@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Ulm and Neu-Ulm 3D digital twin diagram with stress gauge and map pins">
+  <defs>
+    <pattern id="twin-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#e4dccd" stroke-width="0.8"/>
+    </pattern>
+    <g id="twin-block">
+      <polygon points="0,-16 -18,-7 0,2 18,-7" fill="#fffdf8" stroke="#23201b" stroke-opacity="0.22" stroke-width="1"/>
+      <polygon points="-18,-7 -18,11 0,20 0,2" fill="#f3ede2" stroke="#23201b" stroke-opacity="0.22" stroke-width="1"/>
+      <polygon points="18,-7 18,11 0,20 0,2" fill="#e4dccd" stroke="#23201b" stroke-opacity="0.22" stroke-width="1"/>
+    </g>
+    <g id="twin-pin">
+      <path d="M0,0 C-7,-9 -11,-14 -11,-19 A11,11 0 0 1 11,-19 C11,-14 7,-9 0,0 Z" fill="#237a35"/>
+      <circle cx="0" cy="-19" r="3.4" fill="#faf6ef"/>
+    </g>
+  </defs>
+
+  <rect width="640" height="400" fill="#f3ede2"/>
+  <rect x="32" y="28" width="576" height="344" rx="10" fill="#faf6ef" stroke="#e4dccd" stroke-width="1.2"/>
+  <rect x="48" y="44" width="544" height="256" rx="6" fill="url(#twin-grid)"/>
+
+  <!-- Title chip -->
+  <g font-family="ui-monospace, 'Cascadia Code', monospace">
+    <rect x="62" y="56" width="156" height="20" rx="4" fill="#faf6ef" stroke="#d5c9b3"/>
+    <text x="70" y="70" font-size="9.5" letter-spacing="0.6" fill="#23201b">ULM / NEU-ULM · 3D</text>
+  </g>
+
+  <!-- Danube river band -->
+  <path d="M48,240 C 140,228 208,250 300,242 S 470,224 592,242" fill="none" stroke="#237a35" stroke-opacity="0.14" stroke-width="18" stroke-linecap="round"/>
+  <path d="M48,240 C 140,228 208,250 300,242 S 470,224 592,242" fill="none" stroke="#237a35" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <text x="318" y="262" font-family="ui-monospace, 'Cascadia Code', monospace" font-size="9.5" letter-spacing="0.8" fill="#237a35" fill-opacity="0.85" text-anchor="middle">DONAU</text>
+
+  <!-- Ulm: Muenster pin -->
+  <g>
+    <use href="#twin-pin" transform="translate(150,140) scale(1.05)"/>
+    <path d="M150,112 L150,90" stroke="#237a35" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M150,82 L155,94 L145,94 Z" fill="#237a35"/>
+    <text x="150" y="160" font-family="ui-monospace, 'Cascadia Code', monospace" font-size="9.5" letter-spacing="0.8" fill="#23201b" text-anchor="middle">MÜNSTER</text>
+  </g>
+
+  <!-- Ulm: city pin -->
+  <g>
+    <use href="#twin-pin" transform="translate(240,150) scale(0.9)"/>
+    <text x="258" y="143" font-family="ui-monospace, 'Cascadia Code', monospace" font-size="10" letter-spacing="0.8" font-weight="600" fill="#23201b">ULM</text>
+  </g>
+
+  <!-- Extruded 3D building blocks (digital twin) -->
+  <use href="#twin-block" transform="translate(226,198) scale(1)"/>
+  <use href="#twin-block" transform="translate(268,208) scale(0.8)"/>
+  <use href="#twin-block" transform="translate(196,214) scale(0.65)"/>
+  <use href="#twin-block" transform="translate(310,190) scale(0.75)"/>
+  <use href="#twin-block" transform="translate(348,214) scale(0.55)"/>
+
+  <!-- Neu-Ulm: city pin and blocks -->
+  <g>
+    <use href="#twin-pin" transform="translate(462,292) scale(0.9)"/>
+    <text x="480" y="288" font-family="ui-monospace, 'Cascadia Code', monospace" font-size="10" letter-spacing="0.8" font-weight="600" fill="#23201b">NEU-ULM</text>
+  </g>
+  <use href="#twin-block" transform="translate(392,268) scale(0.5)"/>
+  <use href="#twin-block" transform="translate(366,276) scale(0.4)"/>
+
+  <!-- Mini stress gauge -->
+  <g font-family="ui-monospace, 'Cascadia Code', monospace">
+    <rect x="478" y="58" width="92" height="86" rx="8" fill="#fffdf8" stroke="#d5c9b3" stroke-width="1.1"/>
+    <text x="524" y="74" font-size="8" letter-spacing="1.1" fill="#5c564c" text-anchor="middle">LAST</text>
+    <path d="M500,112 A24,24 0 0 1 548,112" fill="none" stroke="#e4dccd" stroke-width="5" stroke-linecap="round"/>
+    <path d="M500,112 A24,24 0 0 1 533,90" fill="none" stroke="#237a35" stroke-width="5" stroke-linecap="round"/>
+    <line x1="524" y1="112" x2="530" y2="94" stroke="#23201b" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="524" cy="112" r="2.6" fill="#23201b"/>
+    <text x="524" y="134" font-size="11" font-weight="600" fill="#237a35" text-anchor="middle">62%</text>
+  </g>
+
+  <!-- Footer legend strip -->
+  <line x1="62" y1="316" x2="578" y2="316" stroke="#e4dccd" stroke-width="1"/>
+  <g font-family="ui-monospace, 'Cascadia Code', monospace" font-size="10" fill="#5c564c">
+    <use href="#twin-pin" transform="translate(72,348) scale(0.62)"/>
+    <text x="86" y="347">PIN</text>
+    <use href="#twin-block" transform="translate(160,344) scale(0.3)"/>
+    <text x="178" y="347">3D-GEBÄUDE</text>
+    <path d="M286,344 q 9,-7 18,0 t 18,0" fill="none" stroke="#237a35" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="330" y="347">DONAU</text>
+    <text x="580" y="347" text-anchor="end" fill="#237a35" font-weight="600">MAPLIBRE 3D · PARQUET</text>
+  </g>
+</svg>

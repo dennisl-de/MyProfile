@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "id": "ulm-digital-twin",
+    "title": {
+      "en": "Ulm & Neu-Ulm Digital Twin",
+      "de": "Ulm & Neu-Ulm Digital Twin"
+    },
+    "description": {
+      "en": "Interactive 3D open-data digital twin and long-term Parquet archive (UlmMining) for Ulm and Neu-Ulm, combining live parking, SWU bus delays, roadworks, Danube flood gauges, weather, and A-to-B routing at zero hosting cost.",
+      "de": "Interaktiver 3D-Open-Data-Digital-Twin und Langzeit-Parquet-Archiv (UlmMining) für Ulm und Neu-Ulm mit Live-Parkhäusern, SWU-Bus-Verspätungen, Baustellen, Donau-Pegeln, Wetter und A-nach-B-Routing zum Nulltarif."
+    },
+    "tags": ["Next.js", "TypeScript", "MapLibre 3D", "Python", "Parquet", "Open Data"],
+    "year": "2026",
+    "craft": "ai",
+    "icon": "layers",
+    "image": "images/projects/ulm-digital-twin.svg",
+    "links": [
+      {
+        "label": { "en": "Live Webapp", "de": "Live-Webapp" },
+        "url": "https://ulm-digital-twin.vercel.app"
+      },
+      {
+        "label": { "en": "View Code", "de": "Code ansehen" },
+        "url": "https://github.com/dennisl-de/ulm-digital-twin"
+      }
+    ]
+  }
+]

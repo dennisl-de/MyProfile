@@ -295,8 +295,13 @@ registry.forEach((entry, i) => {
     }
   }
 
-  if (entry.craft !== undefined && entry.craft !== null && entry.craft !== "handcoded") {
-    errors.push(`${where} (${id}): "craft" must be "handcoded" when specified`);
+  if (
+    entry.craft !== undefined &&
+    entry.craft !== null &&
+    entry.craft !== "handcoded" &&
+    entry.craft !== "ai"
+  ) {
+    errors.push(`${where} (${id}): "craft" must be "handcoded" or "ai" when specified`);
   }
 
   if (entry.icon !== undefined && !KNOWN_ICONS.has(entry.icon)) {

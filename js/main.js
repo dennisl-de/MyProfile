@@ -183,13 +183,16 @@
     const title = localized(project.title, lang);
     const description = localized(project.description, lang);
 
-    const badgeText =
-      project.craft === "handcoded"
-        ? t("proj.badgeHandcoded")
+    const isHandcoded = project.craft === "handcoded";
+    const isAi = project.craft === "ai";
+    const badgeText = isHandcoded
+      ? t("proj.badgeHandcoded")
+      : isAi
+        ? t("proj.badgeAi")
         : source === "featured"
           ? t("proj.badgeFeatured")
           : "";
-    const badgeKind = project.craft === "handcoded" ? "handcoded" : "featured";
+    const badgeKind = isHandcoded ? "handcoded" : isAi ? "ai" : "featured";
     const yearLabel = project.year ? String(project.year) : "";
 
     const metaHtml =
