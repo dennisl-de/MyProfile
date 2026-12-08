@@ -71,11 +71,14 @@
     <section class="hero" aria-label="Introduction" data-i18n-attr="aria-label:hero.aria">
       <div class="hero-inner container">
         <div class="hero-copy">
-          <h1 class="hero-title" data-i18n-html="hero.title">Hi, I’m Dennis.<br />Data pipelines, BI and applied ML.</h1>
-          <p class="hero-intro" data-i18n="hero.intro">Data Analyst at Netze BW (M.Sc. AI &amp; Data Analytics). I build Databricks pipelines, Power BI data models, and applied ML tools.</p>
+          <h1 class="hero-title" data-i18n-html="hero.title">Hi, I’m Dennis.<br />I create real <em>value</em> from data and AI.</h1>
+          <div class="hero-intro">
+            <p class="hero-role" data-i18n="hero.role">Data Analyst at Netze BW (M.Sc. AI &amp; Data Analytics)</p>
+            <p class="hero-sub" data-i18n="hero.sub">On the side, I build data and AI solutions with real value.</p>
+          </div>
           <div class="hero-cta">
             <a class="btn btn-primary" href="#projects">
-              <span data-i18n="hero.ctaProjects">View projects</span>
+              <span data-i18n="hero.ctaProjects">See what I’m building</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
             <a class="btn btn-quiet" href="#contact" data-i18n="hero.ctaContact">Get in touch</a>
@@ -102,10 +105,10 @@
         <div class="section-head" data-reveal>
           <p class="section-kicker" data-i18n="proj.kicker">Projects</p>
           <h2 class="section-title" data-i18n="proj.title">Selected projects</h2>
-          <p class="section-sub" data-i18n="proj.sub">Production builds, ML applications, and pre-AI algorithmic foundations.</p>
+          <p class="section-sub" data-i18n="proj.sub">Data and AI solutions I’m building now, followed by four foundational university builds created without AI.</p>
         </div>
         <div class="projects-filters" id="projects-filters" hidden role="tablist" aria-label="Filter projects" data-i18n-attr="aria-label:proj.filterAria"></div>
-        <div class="projects-grid" id="projects-grid" aria-live="polite">
+        <div class="projects-container" id="projects-grid" aria-live="polite">
           <p class="projects-loading" data-i18n="proj.loading">Loading projects…</p>
         </div>
         <p class="projects-more" data-reveal>
@@ -117,7 +120,7 @@
       </div>
     </section>
 
-    <!-- ============ Background (Experience, Education & Stack) ============ -->
+    <!-- ============ Background (Experience, Education & Interactive Stack) ============ -->
     <section class="section" id="background">
       <div class="container">
         <div class="section-head" data-reveal>
@@ -179,20 +182,21 @@
                 <p class="edu-summary" data-i18n="edu.b1.summary">Grade 1.7 · Thesis: Panel data econometrics in R</p>
               </li>
             </ol>
+          </div>
+        </div>
 
-            <div class="stack-block">
-              <h3 class="bg-col-title stack-heading" data-i18n="stack.heading">Core stack</h3>
-              <dl class="stack-list">
-                <div class="stack-row">
-                  <dt data-i18n="stack.dataLabel">Data &amp; Engineering</dt>
-                  <dd>Python, SQL, Databricks, Power BI, Azure ML, Docker, Git, Palantir Foundry, R, Java</dd>
-                </div>
-                <div class="stack-row">
-                  <dt data-i18n="stack.mlLabel">ML &amp; Methods</dt>
-                  <dd>PyTorch, PyTorch Geometric, CNNs, GNNs, LSTM, Random Forests, SHAP, Panel Data Econometrics</dd>
-                </div>
-              </dl>
+        <div class="stack-explorer" id="stack-explorer" data-reveal>
+          <div class="stack-explorer-head">
+            <div>
+              <h3 class="bg-col-title stack-heading" data-i18n="stack.heading">Core stack &amp; AI workflow</h3>
+              <p class="stack-sub" data-i18n="stack.sub">Filter by area and select any skill to see how I use it: hands-on in production vs. steered through AI agents.</p>
             </div>
+            <div class="stack-tabs" id="stack-tabs" role="tablist" aria-label="Filter stack" data-i18n-attr="aria-label:stack.filterAria"></div>
+          </div>
+
+          <div class="stack-workbench">
+            <div class="stack-grid" id="stack-grid" role="listbox" aria-label="Skills" data-i18n-attr="aria-label:stack.listAria"></div>
+            <aside class="stack-detail" id="stack-detail" aria-live="polite"></aside>
           </div>
         </div>
       </div>

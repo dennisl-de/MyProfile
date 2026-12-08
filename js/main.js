@@ -307,6 +307,36 @@
     });
   }
 
+  const createProjectsGroup = (key, titleText, subText, items, source, lang, instantVisible) => {
+    const group = document.createElement("div");
+    group.className = "projects-group";
+    group.setAttribute("data-group", key);
+
+    const head = document.createElement("div");
+    head.className = "projects-group-head";
+    head.innerHTML =
+      '<div class="projects-group-titles">' +
+      '<h3 class="projects-group-title">' +
+      escapeHtml(titleText) +
+      "</h3>" +
+      '<p class="projects-group-sub">' +
+      escapeHtml(subText) +
+      "</p>" +
+      "</div>" +
+      '<span class="projects-group-count">' +
+      items.length +
+      "</span>";
+    group.appendChild(head);
+
+    const cardsGrid = document.createElement("div");
+    cardsGrid.className = "projects-grid";
+    items.forEach((project) =>
+      cardsGrid.appendChild(renderCard(project, source, lang, instantVisible))
+    );
+    group.appendChild(cardsGrid);
+    return group;
+  };
+
   const renderProjects = (instant = false) => {
     if (!grid) return;
     grid.innerHTML = "";
@@ -332,19 +362,35 @@
 
     renderFilters(featured.length, core.length);
 
-    /* Featured GitHub builds render first so new work always leads. */
-    const ordered = [];
-    if (activeFilter === "all" || activeFilter === "featured") {
-      featured.forEach((p) => ordered.push({ project: p, source: "featured" }));
-    }
-    if (activeFilter === "all" || activeFilter === "core") {
-      core.forEach((p) => ordered.push({ project: p, source: "core" }));
+    const instantVisible = instant || projectsInitialized;
+
+    if ((activeFilter === "all" || activeFilter === "featured") && featured.length) {
+      grid.appendChild(
+        createProjectsGroup(
+          "featured",
+          t("proj.groupFeatured"),
+          t("proj.groupFeaturedSub"),
+          featured,
+          "featured",
+          lang,
+          instantVisible
+        )
+      );
     }
 
-    const instantVisible = instant || projectsInitialized;
-    ordered.forEach(({ project, source }) =>
-      grid.appendChild(renderCard(project, source, lang, instantVisible))
-    );
+    if ((activeFilter === "all" || activeFilter === "core") && core.length) {
+      grid.appendChild(
+        createProjectsGroup(
+          "core",
+          t("proj.groupCore"),
+          t("proj.groupCoreSub"),
+          core,
+          "core",
+          lang,
+          instantVisible
+        )
+      );
+    }
 
     if (!projectsInitialized) {
       projectsInitialized = true;
@@ -366,6 +412,471 @@
         projectsFailed = true;
         renderProjects(false);
       });
+  }
+
+  /* ---------- Interactive Core Stack & AI Workflow Explorer ---------- */
+  const stackTabsEl = $("#stack-tabs");
+  const stackGridEl = $("#stack-grid");
+  const stackDetailEl = $("#stack-detail");
+
+  const stackTabs = [
+    { id: "all", label: () => t("stack.tabAll") },
+    { id: "data", label: () => t("stack.tabData") },
+    { id: "ml", label: () => t("stack.tabMl") },
+    { id: "agents", label: () => t("stack.tabAgents") },
+    { id: "fullstack", label: () => t("stack.tabFullstack") },
+  ];
+
+  const stackModeLabels = {
+    handson: () => t("stack.modeHandsOn"),
+    research: () => t("stack.modeResearch"),
+    agents: () => t("stack.modeAgents"),
+    orchestrated: () => t("stack.modeOrchestrated"),
+  };
+
+  const stackItems = [
+    {
+      id: "databricks",
+      domain: "data",
+      mode: "handson",
+      name: "Databricks & Spark",
+      en: {
+        summary:
+          "Production ETL/ELT pipelines, Delta Lake tables, and scheduled analytics workflows.",
+        where: "Netze BW GmbH (Daily production)",
+      },
+      de: {
+        summary:
+          "Produktive ETL/ELT-Pipelines, Delta-Lake-Tabellen und automatisierte Analytics-Workflows.",
+        where: "Netze BW GmbH (Produktivbetrieb)",
+      },
+    },
+    {
+      id: "sql",
+      domain: "data",
+      mode: "handson",
+      name: "SQL",
+      en: {
+        summary:
+          "Clean analytical data models, window functions, CTEs, and performant reporting layers.",
+        where: "Netze BW GmbH · Mercedes-Benz Tech Innovation",
+      },
+      de: {
+        summary:
+          "Saubere analytische Datenmodelle, Window Functions, CTEs und performante Reporting-Layer.",
+        where: "Netze BW GmbH · Mercedes-Benz Tech Innovation",
+      },
+    },
+    {
+      id: "powerbi",
+      domain: "data",
+      mode: "handson",
+      name: "Power BI & DAX",
+      en: {
+        summary:
+          "Star-schema semantic models, DAX measures, Power Query, and department-wide BI architectures.",
+        where: "Netze BW GmbH · Mercedes-Benz Tech Innovation",
+      },
+      de: {
+        summary:
+          "Star-Schema-Datenmodelle, DAX-Measures, Power Query und abteilungsweite BI-Architekturen.",
+        where: "Netze BW GmbH · Mercedes-Benz Tech Innovation",
+      },
+    },
+    {
+      id: "python",
+      domain: "data",
+      mode: "handson",
+      name: "Python",
+      en: {
+        summary:
+          "Data wrangling, Parquet pipelines, NumPy algorithms, and operationalizing ML models.",
+        where: "Netze BW · Uni foundations · Open-data builds",
+      },
+      de: {
+        summary:
+          "Datenverarbeitung, Parquet-Pipelines, NumPy-Algorithmen und Operationalisierung von ML-Modellen.",
+        where: "Netze BW · Uni-Grundlagen · Open-Data-Projekte",
+      },
+      hasProjectLink: true,
+    },
+    {
+      id: "parquet",
+      domain: "data",
+      mode: "handson",
+      name: "Parquet & Open Data",
+      en: {
+        summary:
+          "Columnar long-term open-data archives and lightweight analytics pipelines at zero hosting cost.",
+        where: "Ulm & Neu-Ulm Digital Twin (UlmMining)",
+      },
+      de: {
+        summary:
+          "Spaltenbasierte Langzeit-Open-Data-Archive und schlanke Analytics-Pipelines zum Nulltarif.",
+        where: "Ulm & Neu-Ulm Digital Twin (UlmMining)",
+      },
+      hasProjectLink: true,
+    },
+    {
+      id: "foundry",
+      domain: "data",
+      mode: "handson",
+      name: "Palantir Foundry",
+      en: {
+        summary:
+          "Enterprise data integration, ontology modeling, and cross-team analytics pipelines.",
+        where: "Enterprise analytics workflows",
+      },
+      de: {
+        summary:
+          "Enterprise-Datenintegration, Ontologie-Modellierung und teamübergreifende Analytics-Pipelines.",
+        where: "Enterprise-Analytics-Workflows",
+      },
+    },
+    {
+      id: "pytorch",
+      domain: "ml",
+      mode: "research",
+      name: "PyTorch & PyG (GNNs)",
+      en: {
+        summary:
+          "Graph Neural Networks for molecular property prediction and deep learning research architectures.",
+        where: "Master’s Thesis at Boehringer Ingelheim (Grade 1.0) · NLP (Bengio 2003)",
+      },
+      de: {
+        summary:
+          "Graph Neural Networks zur Vorhersage molekularer Eigenschaften und Deep-Learning-Architekturen.",
+        where: "Masterarbeit bei Boehringer Ingelheim (Note 1,0) · NLP (Bengio 2003)",
+      },
+      hasProjectLink: true,
+    },
+    {
+      id: "classical-ml",
+      domain: "ml",
+      mode: "handson",
+      name: "Random Forests, SHAP & Clustering",
+      en: {
+        summary:
+          "Tabular classification, feature attribution with SHAP, PCA, and density clustering from scratch.",
+        where: "DBSCAN & Threat Detection · HR Analytics",
+      },
+      de: {
+        summary:
+          "Tabellarische Klassifikation, Erklärbarkeit mit SHAP, PCA und dichtebasiertes Clustering.",
+        where: "DBSCAN & Threat Detection · HR Analytics",
+      },
+      hasProjectLink: true,
+    },
+    {
+      id: "econometrics",
+      domain: "ml",
+      mode: "research",
+      name: "Econometrics & R",
+      en: {
+        summary:
+          "Panel data regression, statistical inference, and quantitative hypothesis testing.",
+        where: "B.Sc. Economics, University of Konstanz",
+      },
+      de: {
+        summary:
+          "Paneldatenregression, statistische Inferenz und quantitative Hypothesentests.",
+        where: "B.Sc. VWL, Universität Konstanz",
+      },
+    },
+    {
+      id: "agentic-coding",
+      domain: "agents",
+      mode: "agents",
+      name: "Agentic Coding Workflows",
+      en: {
+        summary:
+          "Driving coding agents (Claude Code, OpenCode, Antigravity, Codex) from architecture spec to shipped product.",
+        where: "Side projects · Digital Twin · Tooling",
+      },
+      de: {
+        summary:
+          "Steuerung von Coding-Agenten (Claude Code, OpenCode, Antigravity, Codex) von der Architektur bis zum Live-Deploy.",
+        where: "Eigene KI-Projekte · Digital Twin · Tooling",
+      },
+      hasProjectLink: true,
+    },
+    {
+      id: "harnesses",
+      domain: "agents",
+      mode: "agents",
+      name: "Agent Harnesses & Skills",
+      en: {
+        summary:
+          "Designing AGENTS.md rules, SKILL.md playbooks, subagent delegation, and guardrails for repeatable results.",
+        where: "Project templates & multi-agent workflows",
+      },
+      de: {
+        summary:
+          "Aufbau von AGENTS.md-Regeln, SKILL.md-Playbooks, Subagent-Delegation und Leitplanken für reproduzierbare Ergebnisse.",
+        where: "Projekt-Templates & Multi-Agent-Workflows",
+      },
+    },
+    {
+      id: "context-eng",
+      domain: "agents",
+      mode: "agents",
+      name: "Spec & Context Engineering",
+      en: {
+        summary:
+          "Breaking ideas into clear constraints, data contracts, kill criteria, and focused task briefs.",
+        where: "AI-assisted product development",
+      },
+      de: {
+        summary:
+          "Übersetzung von Ideen in klare Constraints, Datenverträge, Abbruchkriterien und fokussierte Task-Briefs.",
+        where: "KI-gestützte Produktentwicklung",
+      },
+    },
+    {
+      id: "mcp-tools",
+      domain: "agents",
+      mode: "agents",
+      name: "MCP & CLI Orchestration",
+      en: {
+        summary:
+          "Connecting agents safely with GitHub, browser verification, APIs, and local automation scripts.",
+        where: "Portfolio pipeline & AI build workflows",
+      },
+      de: {
+        summary:
+          "Sichere Einbindung von GitHub, Browser-Checks, APIs und lokalen Automatisierungs-Skripten in Agent-Workflows.",
+        where: "Portfolio-Pipeline & KI-Build-Workflows",
+      },
+    },
+    {
+      id: "qa-eval",
+      domain: "agents",
+      mode: "agents",
+      name: "Verification & Diff Review",
+      en: {
+        summary:
+          "Enforcing automated test suites, accessibility/contrast gates, and critical human review of AI output.",
+        where: "Every AI-built repository",
+      },
+      de: {
+        summary:
+          "Automatisierte Test-Suites, A11y-/Kontrast-Checks und kritische Prüfung jeder KI-generierten Änderung.",
+        where: "Jedes KI-gestützte Repository",
+      },
+    },
+    {
+      id: "nextjs-ts",
+      domain: "fullstack",
+      mode: "orchestrated",
+      name: "Next.js & TypeScript",
+      en: {
+        summary:
+          "Steered and shipped via AI agents: interactive web frontends with clean architecture, strong UX, and static/edge hosting.",
+        where: "Ulm & Neu-Ulm Digital Twin",
+      },
+      de: {
+        summary:
+          "Über KI-Agenten gesteuert und ausgeliefert: interaktive Web-Frontends mit sauberer Architektur und Edge-Hosting.",
+        where: "Ulm & Neu-Ulm Digital Twin",
+      },
+      hasProjectLink: true,
+    },
+    {
+      id: "maplibre",
+      domain: "fullstack",
+      mode: "orchestrated",
+      name: "MapLibre 3D & GeoJSON",
+      en: {
+        summary:
+          "Agent-implemented 3D urban maps, live transit/parking layers, flood gauges, and routing overlays.",
+        where: "Ulm & Neu-Ulm Digital Twin",
+      },
+      de: {
+        summary:
+          "Mit Agenten umgesetzte 3D-Stadtkarten, Live-ÖPNV-/Parkhaus-Layer, Pegelstände und Routing-Overlays.",
+        where: "Ulm & Neu-Ulm Digital Twin",
+      },
+      hasProjectLink: true,
+    },
+    {
+      id: "apis-backend",
+      domain: "fullstack",
+      mode: "orchestrated",
+      name: "FastAPI, REST & Java",
+      en: {
+        summary:
+          "Backend endpoints, OpenAI/LLM integrations, and schema-validated services (both hand-written in uni and agent-scaled).",
+        where: "AI Tutoring REST Service · Side projects",
+      },
+      de: {
+        summary:
+          "Backend-Endpunkte, LLM-Integrationen und schema-validierte Services (teils aus der Uni, teils mit Agenten skaliert).",
+        where: "Tutoring-REST-Service · KI-Projekte",
+      },
+      hasProjectLink: true,
+    },
+    {
+      id: "docker-ci",
+      domain: "fullstack",
+      mode: "orchestrated",
+      name: "Docker, GitHub Actions & Vercel",
+      en: {
+        summary:
+          "Automated deployments, reproducible environments, scheduled data jobs, and zero-cost hosting setups.",
+        where: "GitHub Pages · Vercel · Data pipelines",
+      },
+      de: {
+        summary:
+          "Automatisierte Deployments, reproduzierbare Umgebungen, geplante Datenjobs und Zero-Cost-Hosting.",
+        where: "GitHub Pages · Vercel · Datenpipelines",
+      },
+    },
+  ];
+
+  let activeStackDomain = "all";
+  let activeSkillId = "agentic-coding";
+
+  const renderStackDetail = (skill, lang) => {
+    if (!stackDetailEl || !skill) return;
+    const copy = skill[lang] || skill.en;
+    const modeLabel = stackModeLabels[skill.mode] ? stackModeLabels[skill.mode]() : "";
+
+    stackDetailEl.innerHTML =
+      '<div class="stack-detail-top">' +
+      '<h4 class="stack-detail-title">' +
+      escapeHtml(skill.name) +
+      "</h4>" +
+      '<span class="stack-mode-badge stack-mode-' +
+      escapeHtml(skill.mode) +
+      '">' +
+      escapeHtml(modeLabel) +
+      "</span>" +
+      "</div>" +
+      '<p class="stack-detail-summary">' +
+      escapeHtml(copy.summary) +
+      "</p>" +
+      '<div class="stack-detail-footer">' +
+      '<p class="stack-detail-where"><span>' +
+      escapeHtml(t("stack.whereLabel")) +
+      ":</span> " +
+      escapeHtml(copy.where) +
+      "</p>" +
+      (skill.hasProjectLink
+        ? '<a class="stack-detail-link" href="#projects">' +
+          escapeHtml(t("stack.projectJump")) +
+          icon("arrow") +
+          "</a>"
+        : "") +
+      "</div>";
+  };
+
+  const renderStackExplorer = () => {
+    if (!stackTabsEl || !stackGridEl || !stackDetailEl) return;
+    const lang = activeLang();
+
+    const visibleItems =
+      activeStackDomain === "all"
+        ? stackItems
+        : stackItems.filter((item) => item.domain === activeStackDomain);
+
+    if (!visibleItems.some((item) => item.id === activeSkillId) && visibleItems.length) {
+      activeSkillId = visibleItems[0].id;
+    }
+
+    stackTabsEl.innerHTML = stackTabs
+      .map((tab) => {
+        const count =
+          tab.id === "all"
+            ? stackItems.length
+            : stackItems.filter((item) => item.domain === tab.id).length;
+        const selected = activeStackDomain === tab.id;
+        return (
+          '<button type="button" class="stack-tab' +
+          (selected ? " is-active" : "") +
+          '" role="tab" aria-selected="' +
+          String(selected) +
+          '" data-stack-tab="' +
+          tab.id +
+          '">' +
+          escapeHtml(tab.label()) +
+          ' <span class="stack-tab-count">' +
+          count +
+          "</span></button>"
+        );
+      })
+      .join("");
+
+    stackGridEl.innerHTML = visibleItems
+      .map((item) => {
+        const selected = item.id === activeSkillId;
+        return (
+          '<button type="button" class="stack-chip' +
+          (selected ? " is-selected" : "") +
+          '" role="option" aria-selected="' +
+          String(selected) +
+          '" data-skill-id="' +
+          item.id +
+          '" data-mode="' +
+          item.mode +
+          '">' +
+          '<span class="stack-chip-dot" aria-hidden="true"></span>' +
+          '<span class="stack-chip-name">' +
+          escapeHtml(item.name) +
+          "</span>" +
+          "</button>"
+        );
+      })
+      .join("");
+
+    const activeSkill =
+      visibleItems.find((item) => item.id === activeSkillId) || visibleItems[0];
+    renderStackDetail(activeSkill, lang);
+  };
+
+  if (stackTabsEl && stackGridEl && stackDetailEl) {
+    stackTabsEl.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-stack-tab]");
+      if (!btn) return;
+      const next = btn.getAttribute("data-stack-tab");
+      if (!next || next === activeStackDomain) return;
+      activeStackDomain = next;
+      renderStackExplorer();
+    });
+
+    stackGridEl.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-skill-id]");
+      if (!btn) return;
+      const next = btn.getAttribute("data-skill-id");
+      if (!next || next === activeSkillId) return;
+      activeSkillId = next;
+      renderStackExplorer();
+    });
+
+    stackGridEl.addEventListener("keydown", (event) => {
+      const chips = $$("[data-skill-id]", stackGridEl);
+      if (!chips.length) return;
+      const idx = chips.indexOf(document.activeElement);
+      if (idx < 0) return;
+
+      let nextIdx = -1;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+        nextIdx = (idx + 1) % chips.length;
+      } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+        nextIdx = (idx - 1 + chips.length) % chips.length;
+      }
+      if (nextIdx >= 0) {
+        event.preventDefault();
+        const nextId = chips[nextIdx].getAttribute("data-skill-id");
+        if (nextId) {
+          activeSkillId = nextId;
+          renderStackExplorer();
+          const refreshed = $('[data-skill-id="' + nextId + '"]', stackGridEl);
+          if (refreshed) refreshed.focus();
+        }
+      }
+    });
+
+    renderStackExplorer();
   }
 
   /* ---------- Copy email button ---------- */
@@ -491,6 +1002,7 @@
   document.addEventListener("langchange", () => {
     syncMenuLabel();
     renderProjects(true);
+    renderStackExplorer();
     if (copyBtn && copyBtn.classList.contains("is-copied")) {
       copyBtn.textContent = t("contact.copied");
     }
