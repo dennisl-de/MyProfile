@@ -138,13 +138,13 @@
           if (stagger) {
             const siblings = $$("[data-reveal]", entry.target.parentElement);
             const index = siblings.indexOf(entry.target);
-            entry.target.style.transitionDelay = Math.min(index % 3, 2) * 80 + "ms";
+            entry.target.style.transitionDelay = Math.min(index, 5) * 40 + "ms";
           }
           entry.target.classList.add("is-visible");
           obs.unobserve(entry.target);
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px 80px 0px" }
     );
     els.forEach((el) => observer.observe(el));
   };
