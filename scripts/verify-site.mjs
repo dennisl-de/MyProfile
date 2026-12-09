@@ -54,6 +54,7 @@ console.log("Running MyProfile verification suite...\n");
 check("JS syntax check (js/*.js, scripts/*.mjs)", () => {
   const files = [
     "js/i18n.js",
+    "js/scene3d.js",
     "js/main.js",
     "scripts/publish-portfolio.mjs",
     "scripts/verify-site.mjs",

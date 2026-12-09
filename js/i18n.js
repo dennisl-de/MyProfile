@@ -21,17 +21,23 @@
       "nav.menuOpen": "Open menu",
       "nav.menuClose": "Close menu",
       "lang.switch": "Switch to German",
+      "theme.toggle": "Toggle color theme",
+
+      "state.overview": "01 / OVERVIEW",
+      "state.projects": "02 / PROJECTS",
+      "state.background": "03 / BACKGROUND",
+      "state.contact": "04 / CONTACT",
 
       "hero.aria": "Introduction",
+      "hero.kicker": "DATA ANALYTICS · BI · APPLIED AI",
       "hero.title": "Hi, I’m Dennis.<br />I create real <em>value</em> from data and AI.",
       "hero.role": "Data Analyst at Netze BW (M.Sc. AI & Data Analytics)",
-      "hero.sub": "On the side, I build data and AI solutions with real value.",
+      "hero.sub": "On the side, I build pragmatic data products and AI-assisted web applications.",
       "hero.ctaProjects": "See what I’m building",
       "hero.ctaContact": "Get in touch",
-      "hero.portraitAlt": "Portrait of Dennis Linnert",
-      "hero.portraitRole": "Data Analyst · M.Sc. AI & Data Analytics",
+      "hero.m1": "Applied ML & AI",
 
-      "proj.kicker": "Projects",
+      "proj.kicker": "02 / Projects",
       "proj.title": "Selected projects",
       "proj.sub":
         "Data and AI solutions I’m building now, followed by four foundational university builds created without AI.",
@@ -51,8 +57,17 @@
       "proj.groupCore": "University Foundations · Without AI",
       "proj.groupCoreSub": "Four algorithmic and ML projects written from scratch before agentic AI",
 
-      "bg.kicker": "Background",
+      "bg.kicker": "03 / Background",
       "bg.title": "Experience, education and stack",
+      "bg.sub":
+        "Grounded in enterprise data engineering and academic rigor, accelerated by modern AI agent workflows.",
+
+      "profile.kicker": "Profile",
+      "profile.portraitAlt": "Portrait of Dennis Linnert",
+      "profile.role": "Data Analyst · M.Sc. AI & Data Analytics",
+      "profile.bio":
+        "Bridging clean data architectures and business intelligence with pragmatic AI agent workflows.",
+      "profile.pillGrade": "M.Sc. 1.1",
 
       "exp.heading": "Experience",
       "exp.job1.date": "09/2025 – Present",
@@ -95,7 +110,7 @@
       "stack.whereLabel": "Where used",
       "stack.projectJump": "See in projects",
 
-      "contact.kicker": "Contact",
+      "contact.kicker": "04 / Contact",
       "contact.title": "Get in touch",
       "contact.intro":
         "Open to conversations about data engineering, applied ML, and analytics projects. Send a note below or reach out directly.",
@@ -136,17 +151,23 @@
       "nav.menuOpen": "Menü öffnen",
       "nav.menuClose": "Menü schließen",
       "lang.switch": "Auf Englisch umschalten",
+      "theme.toggle": "Farbschema wechseln",
+
+      "state.overview": "01 / ÜBERBLICK",
+      "state.projects": "02 / PROJEKTE",
+      "state.background": "03 / WERDEGANG",
+      "state.contact": "04 / KONTAKT",
 
       "hero.aria": "Einleitung",
+      "hero.kicker": "DATA ANALYTICS · BI · APPLIED AI",
       "hero.title": "Hi, ich bin Dennis.<br />Ich schaffe aus Daten und KI echten <em>Mehrwert</em>.",
       "hero.role": "Data Analyst bei Netze BW (M.Sc. AI & Data Analytics)",
-      "hero.sub": "Nebenbei baue ich Daten- und KI-Lösungen mit Mehrwert.",
+      "hero.sub": "Nebenbei baue ich pragmatische Datenprodukte und KI-gestützte Web-Anwendungen.",
       "hero.ctaProjects": "Daran arbeite ich gerade",
       "hero.ctaContact": "Kontakt",
-      "hero.portraitAlt": "Porträt von Dennis Linnert",
-      "hero.portraitRole": "Data Analyst · M.Sc. AI & Data Analytics",
+      "hero.m1": "Angewandte KI & ML",
 
-      "proj.kicker": "Projekte",
+      "proj.kicker": "02 / Projekte",
       "proj.title": "Ausgewählte Projekte",
       "proj.sub":
         "Daten- und KI-Lösungen, an denen ich aktuell arbeite, gefolgt von vier Uni-Grundlagenprojekten ohne KI.",
@@ -166,8 +187,17 @@
       "proj.groupCore": "Uni-Projekte · Ohne KI",
       "proj.groupCoreSub": "Vier algorithmische und ML-Grundlagenprojekte, komplett ohne KI-Agenten erstellt",
 
-      "bg.kicker": "Werdegang",
+      "bg.kicker": "03 / Werdegang",
       "bg.title": "Erfahrung, Ausbildung und Stack",
+      "bg.sub":
+        "Verankert in Enterprise Data Engineering und akademischer Tiefe, beschleunigt durch moderne KI-Agenten-Workflows.",
+
+      "profile.kicker": "Profil",
+      "profile.portraitAlt": "Porträt von Dennis Linnert",
+      "profile.role": "Data Analyst · M.Sc. AI & Data Analytics",
+      "profile.bio":
+        "Verbindung aus sauberen Datenarchitekturen, Business Intelligence und pragmatischen KI-Agenten-Workflows.",
+      "profile.pillGrade": "M.Sc. 1,1",
 
       "exp.heading": "Erfahrung",
       "exp.job1.date": "09/2025 – heute",
@@ -210,7 +240,7 @@
       "stack.whereLabel": "Einsatzgebiet",
       "stack.projectJump": "In Projekten ansehen",
 
-      "contact.kicker": "Kontakt",
+      "contact.kicker": "04 / Kontakt",
       "contact.title": "Kontakt aufnehmen",
       "contact.intro":
         "Offen für Gespräche zu Data Engineering, angewandtem ML und Analytics-Projekten. Schreib mir über das Formular oder direkt per E-Mail.",

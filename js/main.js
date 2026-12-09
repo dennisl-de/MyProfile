@@ -80,14 +80,65 @@
     });
   }
 
-  /* ---------- Nav scroll state + back-to-top ---------- */
+  /* ---------- Theme toggle (Light / Dark) ---------- */
+  const themeToggle = $("#theme-toggle");
+  const themeIcon = $("#theme-icon");
+  const metaTheme = $("#meta-theme-color");
+
+  const getTheme = () =>
+    document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+
+  const syncThemeUI = (theme) => {
+    if (themeIcon) {
+      themeIcon.innerHTML =
+        theme === "dark"
+          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
+          : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+    }
+    if (metaTheme) {
+      metaTheme.setAttribute("content", theme === "dark" ? "#0b0e14" : "#f6f4ef");
+    }
+    if (window.KineticScene) {
+      window.KineticScene.setTheme(theme);
+    }
+  };
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const next = getTheme() === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch (_) {
+        /* storage may be unavailable */
+      }
+      syncThemeUI(next);
+    });
+  }
+  syncThemeUI(getTheme());
+
+  /* ---------- Nav scroll state, progress bar, state pill & back-to-top ---------- */
   const nav = $(".nav");
   const toTop = $("#to-top");
+  const progressBar = $("#scroll-progress");
+  const stateLabel = $("#state-label");
 
   const onScroll = () => {
     const y = window.scrollY;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, y / maxScroll));
+
     if (nav) nav.classList.toggle("scrolled", y > 12);
-    if (toTop) toTop.classList.toggle("visible", y > 560);
+    if (toTop) toTop.classList.toggle("visible", y > 480);
+    if (progressBar) progressBar.style.width = (progress * 100).toFixed(2) + "%";
+    if (window.KineticScene) window.KineticScene.setScroll(progress);
+
+    if (stateLabel) {
+      if (progress < 0.24) stateLabel.textContent = t("state.overview");
+      else if (progress < 0.56) stateLabel.textContent = t("state.projects");
+      else if (progress < 0.82) stateLabel.textContent = t("state.background");
+      else stateLabel.textContent = t("state.contact");
+    }
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -255,6 +306,13 @@
 
     const img = $("img", article);
     if (img) img.addEventListener("error", () => img.remove());
+
+    article.addEventListener("mouseenter", () => {
+      if (window.KineticScene) window.KineticScene.setHover(1);
+    });
+    article.addEventListener("mouseleave", () => {
+      if (window.KineticScene) window.KineticScene.setHover(0);
+    });
 
     return article;
   };
@@ -1001,6 +1059,7 @@
 
   document.addEventListener("langchange", () => {
     syncMenuLabel();
+    onScroll();
     renderProjects(true);
     renderStackExplorer();
     if (copyBtn && copyBtn.classList.contains("is-copied")) {

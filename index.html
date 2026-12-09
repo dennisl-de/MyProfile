@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Dennis Linnert | Data Analytics, BI and Applied ML</title>
-  <meta name="description" content="Dennis Linnert, Data Analyst (M.Sc. AI and Data Analytics). Databricks pipelines, Power BI data models, and applied machine learning." />
+  <title>Dennis Linnert | Data Analytics, AI and Digitalization</title>
+  <meta name="description" content="Dennis Linnert, Data Analyst at Netze BW (M.Sc. AI and Data Analytics). Databricks pipelines, Power BI data models, and applied machine learning." />
   <meta name="author" content="Dennis Linnert" />
-  <meta name="theme-color" content="#f7f4ee" />
+  <meta name="theme-color" content="#f6f4ef" id="meta-theme-color" />
   <link rel="canonical" href="https://dennisl-de.github.io/MyProfile/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Dennis Linnert | Data Analytics, BI and Applied ML" />
+  <meta property="og:title" content="Dennis Linnert | Data Analytics, AI and Digitalization" />
   <meta property="og:description" content="Data Analyst (M.Sc. AI and Data Analytics). Databricks pipelines, Power BI data models, and applied machine learning." />
   <meta property="og:url" content="https://dennisl-de.github.io/MyProfile/" />
   <meta property="og:site_name" content="Dennis Linnert Portfolio" />
@@ -25,7 +25,17 @@
   <link rel="preload" href="fonts/fraunces-400-700-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/inter-400-600-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="css/styles.css" />
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var saved = localStorage.getItem("theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <noscript><style>.js [data-reveal],[data-reveal]{opacity:1;transform:none}</style></noscript>
 
   <script type="application/ld+json">
@@ -45,217 +55,257 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <header class="nav" id="top">
-    <div class="nav-inner container">
-      <a class="nav-logo" href="#top">Dennis Linnert<span class="logo-dot">.</span></a>
-      <div class="nav-actions">
-        <nav aria-label="Primary" data-i18n-attr="aria-label:nav.primary">
-          <ul class="nav-links" id="nav-menu">
-            <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
-            <li><a href="#background" data-i18n="nav.background">Background</a></li>
-            <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-          </ul>
-        </nav>
-        <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch to German" data-i18n-attr="aria-label:lang.switch">DE</button>
-        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu" data-i18n-attr="aria-label:nav.menuOpen">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-  </header>
+  <!-- Fixed Interactive 3D Data Strata Canvas & Fallback Grid -->
+  <canvas id="scene-3d" aria-hidden="true"></canvas>
+  <div class="webgl-fallback" aria-hidden="true"></div>
 
-  <main id="main">
-    <!-- ============ Hero (above-the-fold: no reveal delay for crisp LCP) ============ -->
-    <section class="hero" aria-label="Introduction" data-i18n-attr="aria-label:hero.aria">
-      <div class="hero-inner container">
-        <div class="hero-copy">
-          <h1 class="hero-title" data-i18n-html="hero.title">Hi, I’m Dennis.<br />I create real <em>value</em> from data and AI.</h1>
-          <div class="hero-intro">
-            <p class="hero-role" data-i18n="hero.role">Data Analyst at Netze BW (M.Sc. AI &amp; Data Analytics)</p>
-            <p class="hero-sub" data-i18n="hero.sub">On the side, I build data and AI solutions with real value.</p>
-          </div>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="#projects">
-              <span data-i18n="hero.ctaProjects">See what I’m building</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-            <a class="btn btn-quiet" href="#contact" data-i18n="hero.ctaContact">Get in touch</a>
-          </div>
-        </div>
+  <!-- Floating Scroll State Pill (Desktop) -->
+  <div class="state-pill" id="state-pill" aria-hidden="true">
+    <span class="state-dot"></span>
+    <span id="state-label">01 / OVERVIEW</span>
+  </div>
 
-        <figure class="hero-portrait">
-          <div class="portrait-frame">
-            <div class="portrait-media">
-              <img class="portrait-img" src="images/dennis-portrait.jpg" alt="Portrait of Dennis Linnert" data-i18n-attr="alt:hero.portraitAlt" width="420" height="525" fetchpriority="high" decoding="async" />
-            </div>
-            <figcaption class="portrait-caption">
-              <strong>Dennis Linnert</strong>
-              <span data-i18n="hero.portraitRole">Data Analyst · M.Sc. AI &amp; Data Analytics</span>
-            </figcaption>
-          </div>
-        </figure>
-      </div>
-    </section>
+  <div class="page-layer">
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
-    <!-- ============ Projects ============ -->
-    <section class="section section-alt" id="projects">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <p class="section-kicker" data-i18n="proj.kicker">Projects</p>
-          <h2 class="section-title" data-i18n="proj.title">Selected projects</h2>
-          <p class="section-sub" data-i18n="proj.sub">Data and AI solutions I’m building now, followed by four foundational university builds created without AI.</p>
-        </div>
-        <div class="projects-filters" id="projects-filters" hidden role="tablist" aria-label="Filter projects" data-i18n-attr="aria-label:proj.filterAria"></div>
-        <div class="projects-container" id="projects-grid" aria-live="polite">
-          <p class="projects-loading" data-i18n="proj.loading">Loading projects…</p>
-        </div>
-        <p class="projects-more" data-reveal>
-          <a href="https://github.com/dennisl-de?tab=repositories" target="_blank" rel="noopener noreferrer">
-            <span data-i18n="proj.more">All repositories on GitHub</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-          </a>
-        </p>
-      </div>
-    </section>
-
-    <!-- ============ Background (Experience, Education & Interactive Stack) ============ -->
-    <section class="section" id="background">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <p class="section-kicker" data-i18n="bg.kicker">Background</p>
-          <h2 class="section-title" data-i18n="bg.title">Experience, education and stack</h2>
-        </div>
-        <div class="bg-grid">
-          <div class="bg-col" data-reveal>
-            <h3 class="bg-col-title" data-i18n="exp.heading">Experience</h3>
-            <ol class="exp-list">
-              <li class="exp-item">
-                <p class="exp-date" data-i18n="exp.job1.date">09/2025 – Present</p>
-                <div class="exp-head">
-                  <h4 class="exp-company">Netze BW GmbH</h4>
-                  <span class="exp-role" data-i18n="exp.job1.role">Data Analyst</span>
-                </div>
-                <p class="exp-text" data-i18n="exp.job1.text">Databricks pipelines, SQL models, Power BI, and ML operationalization.</p>
-              </li>
-              <li class="exp-item">
-                <p class="exp-date" data-i18n="exp.job2.date">02/2025 – 08/2025</p>
-                <div class="exp-head">
-                  <h4 class="exp-company">Boehringer Ingelheim AG &amp; Co. KG</h4>
-                  <span class="exp-role" data-i18n="exp.job2.role">Master’s Thesis</span>
-                </div>
-                <p class="exp-text" data-i18n="exp.job2.text">Graph neural networks for molecular property prediction (grade 1.0).</p>
-              </li>
-              <li class="exp-item">
-                <p class="exp-date" data-i18n="exp.job3.date">10/2023 – 01/2025</p>
-                <div class="exp-head">
-                  <h4 class="exp-company">Mercedes-Benz Tech Innovation</h4>
-                  <span class="exp-role" data-i18n="exp.job3.role">Working Student, HR Analytics</span>
-                </div>
-                <p class="exp-text" data-i18n="exp.job3.text">Reporting, analytics, and applied AI prototypes.</p>
-              </li>
-              <li class="exp-item">
-                <p class="exp-date" data-i18n="exp.job4.date">09/2022 – 09/2023</p>
-                <div class="exp-head">
-                  <h4 class="exp-company">Mercedes-Benz Tech Innovation</h4>
-                  <span class="exp-role" data-i18n="exp.job4.role">Specialist, HR Analytics</span>
-                </div>
-                <p class="exp-text" data-i18n="exp.job4.text">HR dashboards, automated pipelines, statistical modeling, and Power BI rollout.</p>
-              </li>
-            </ol>
-          </div>
-
-          <div class="bg-col" data-reveal>
-            <h3 class="bg-col-title" data-i18n="edu.heading">Education</h3>
-            <ol class="edu-list">
-              <li class="edu-item">
-                <p class="edu-date" data-i18n="edu.m1.date">2023 – 2025</p>
-                <h4 class="edu-school">Hochschule Neu-Ulm</h4>
-                <p class="edu-degree" data-i18n="edu.m1.degree">M.Sc. Artificial Intelligence &amp; Data Analytics</p>
-                <p class="edu-summary" data-i18n="edu.m1.summary">Grade 1.1 · Thesis: GNNs on quantum-chemical data (1.0)</p>
-              </li>
-              <li class="edu-item">
-                <p class="edu-date" data-i18n="edu.b1.date">2018 – 2022</p>
-                <h4 class="edu-school" data-i18n="edu.b1.school">University of Konstanz</h4>
-                <p class="edu-degree" data-i18n="edu.b1.degree">B.Sc. Economics</p>
-                <p class="edu-summary" data-i18n="edu.b1.summary">Grade 1.7 · Thesis: Panel data econometrics in R</p>
-              </li>
-            </ol>
-          </div>
-        </div>
-
-        <div class="stack-explorer" id="stack-explorer" data-reveal>
-          <div class="stack-explorer-head">
-            <div>
-              <h3 class="bg-col-title stack-heading" data-i18n="stack.heading">Core stack &amp; AI workflow</h3>
-              <p class="stack-sub" data-i18n="stack.sub">Filter by area and select any skill to see how I use it: hands-on in production vs. steered through AI agents.</p>
-            </div>
-            <div class="stack-tabs" id="stack-tabs" role="tablist" aria-label="Filter stack" data-i18n-attr="aria-label:stack.filterAria"></div>
-          </div>
-
-          <div class="stack-workbench">
-            <div class="stack-grid" id="stack-grid" role="listbox" aria-label="Skills" data-i18n-attr="aria-label:stack.listAria"></div>
-            <aside class="stack-detail" id="stack-detail" aria-live="polite"></aside>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Contact ============ -->
-    <section class="section section-alt" id="contact">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <p class="section-kicker" data-i18n="contact.kicker">Contact</p>
-          <h2 class="section-title" data-i18n="contact.title">Get in touch</h2>
-        </div>
-        <div class="contact-grid">
-          <div class="contact-info" data-reveal>
-            <p data-i18n="contact.intro">Open to conversations about data engineering, applied ML, and analytics projects. Send a note below or reach out directly.</p>
-            <ul class="contact-list">
-              <li class="contact-item-email">
-                <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
-                <a href="mailto:dennis.linnert@hotmail.com">dennis.linnert@hotmail.com</a>
-                <button type="button" class="copy-btn" id="copy-email" data-copy-email="dennis.linnert@hotmail.com" aria-label="Copy email address" data-i18n="contact.copy" data-i18n-attr="aria-label:contact.copyAria">Copy</button>
-              </li>
-              <li>
-                <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></span>
-                <a href="https://www.linkedin.com/in/dennis-linnert-7a99b620b/" target="_blank" rel="noopener noreferrer">LinkedIn · Dennis Linnert</a>
-              </li>
-              <li>
-                <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></span>
-                <a href="https://github.com/dennisl-de" target="_blank" rel="noopener noreferrer">GitHub · dennisl-de</a>
-              </li>
+    <header class="nav" id="top">
+      <div class="nav-inner container">
+        <a class="nav-logo" href="#top">Dennis Linnert<span class="logo-dot">.</span></a>
+        <div class="nav-actions">
+          <nav aria-label="Primary" data-i18n-attr="aria-label:nav.primary">
+            <ul class="nav-links" id="nav-menu">
+              <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+              <li><a href="#background" data-i18n="nav.background">Background</a></li>
+              <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
             </ul>
-          </div>
-          <form class="contact-form" id="contact-form" method="POST" action="https://formspree.io/f/mrbzpvyq" data-reveal>
-            <input type="hidden" name="_subject" value="Contact request from github website" />
-            <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Leave empty" />
-            <div class="form-field">
-              <label for="contact-email" data-i18n="contact.formEmail">Your email</label>
-              <input type="email" id="contact-email" name="_replyto" placeholder="your@email.com" autocomplete="email" required data-i18n-attr="placeholder:contact.formEmailPh" />
-            </div>
-            <div class="form-field">
-              <label for="contact-message" data-i18n="contact.formMessage">Message</label>
-              <textarea id="contact-message" name="message" rows="4" placeholder="Write a short note about your question or project…" required data-i18n-attr="placeholder:contact.formMessagePh"></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary btn-block">
-              <span data-i18n="contact.submit">Send message</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-            </button>
-            <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
-          </form>
+          </nav>
+          <button class="ctrl-btn lang-toggle" type="button" data-lang-toggle aria-label="Switch to German" data-i18n-attr="aria-label:lang.switch">DE</button>
+          <button class="ctrl-btn theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" data-i18n-attr="aria-label:theme.toggle">
+            <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu" data-i18n-attr="aria-label:nav.menuOpen">
+            <span></span><span></span><span></span>
+          </button>
         </div>
       </div>
-    </section>
-  </main>
+    </header>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p class="footer-copy">© <span id="year" class="tabular-nums">2026</span> Dennis Linnert</p>
-      <button class="footer-privacy" id="privacy-open" type="button" data-i18n="footer.privacy">Privacy</button>
-    </div>
-  </footer>
+    <main id="main">
+      <!-- ============ 01 Hero (instant LCP, right side open for 3D data sculpture) ============ -->
+      <section class="hero" aria-label="Introduction" data-i18n-attr="aria-label:hero.aria">
+        <div class="hero-grid container">
+          <div class="hero-copy">
+            <div class="kicker-badge">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              <span data-i18n="hero.kicker">DATA ANALYTICS · BI · APPLIED AI</span>
+            </div>
+            <h1 class="hero-title" data-i18n-html="hero.title">Hi, I’m Dennis.<br />I create real <em>value</em> from data and AI.</h1>
+            <div class="hero-intro">
+              <p class="hero-role" data-i18n="hero.role">Data Analyst at Netze BW (M.Sc. AI &amp; Data Analytics)</p>
+              <p class="hero-sub" data-i18n="hero.sub">On the side, I build pragmatic data products and AI-assisted web applications.</p>
+            </div>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#projects">
+                <span data-i18n="hero.ctaProjects">See what I’m building</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="btn btn-quiet" href="#contact" data-i18n="hero.ctaContact">Get in touch</a>
+            </div>
+            <div class="hero-metrics">
+              <span class="metric-item">Databricks &amp; Power BI</span>
+              <span class="metric-sep" aria-hidden="true">|</span>
+              <span class="metric-item" data-i18n="hero.m1">Applied ML &amp; AI</span>
+              <span class="metric-sep" aria-hidden="true">|</span>
+              <span class="metric-item">Baden-Württemberg, DE</span>
+            </div>
+          </div>
+          <!-- Open visual stage for the interactive 3D Kinetic Tensor Strata -->
+          <div class="hero-stage" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- ============ 02 Projects ============ -->
+      <section class="section" id="projects">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="section-kicker" data-i18n="proj.kicker">02 / Projects</p>
+            <h2 class="section-title" data-i18n="proj.title">Selected projects</h2>
+            <p class="section-sub" data-i18n="proj.sub">Data and AI solutions I’m building now, followed by four foundational university builds created without AI.</p>
+          </div>
+          <div class="projects-filters" id="projects-filters" hidden role="tablist" aria-label="Filter projects" data-i18n-attr="aria-label:proj.filterAria"></div>
+          <div class="projects-container" id="projects-grid" aria-live="polite">
+            <p class="projects-loading" data-i18n="proj.loading">Loading projects…</p>
+          </div>
+          <p class="projects-more" data-reveal>
+            <a href="https://github.com/dennisl-de?tab=repositories" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="proj.more">All repositories on GitHub</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ 03 Background (Profile, Experience, Education & Interactive Stack) ============ -->
+      <section class="section" id="background">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="section-kicker" data-i18n="bg.kicker">03 / Background</p>
+            <h2 class="section-title" data-i18n="bg.title">Experience, education and stack</h2>
+            <p class="section-sub" data-i18n="bg.sub">Grounded in enterprise data engineering and academic rigor, accelerated by modern AI agent workflows.</p>
+          </div>
+
+          <div class="bg-grid">
+            <div class="glass-panel timeline-card" data-reveal>
+              <h3 class="bg-col-title" data-i18n="exp.heading">Experience</h3>
+              <ol class="exp-list">
+                <li class="exp-item">
+                  <p class="exp-date" data-i18n="exp.job1.date">09/2025 – Present</p>
+                  <div class="exp-head">
+                    <h4 class="exp-company">Netze BW GmbH</h4>
+                    <span class="exp-role" data-i18n="exp.job1.role">Data Analyst</span>
+                  </div>
+                  <p class="exp-text" data-i18n="exp.job1.text">Databricks pipelines, SQL models, Power BI, and ML operationalization.</p>
+                </li>
+                <li class="exp-item">
+                  <p class="exp-date" data-i18n="exp.job2.date">02/2025 – 08/2025</p>
+                  <div class="exp-head">
+                    <h4 class="exp-company">Boehringer Ingelheim AG &amp; Co. KG</h4>
+                    <span class="exp-role" data-i18n="exp.job2.role">Master’s Thesis</span>
+                  </div>
+                  <p class="exp-text" data-i18n="exp.job2.text">Graph neural networks for molecular property prediction (grade 1.0).</p>
+                </li>
+                <li class="exp-item">
+                  <p class="exp-date" data-i18n="exp.job3.date">10/2023 – 01/2025</p>
+                  <div class="exp-head">
+                    <h4 class="exp-company">Mercedes-Benz Tech Innovation</h4>
+                    <span class="exp-role" data-i18n="exp.job3.role">Working Student, HR Analytics</span>
+                  </div>
+                  <p class="exp-text" data-i18n="exp.job3.text">Reporting, analytics, and applied AI prototypes.</p>
+                </li>
+                <li class="exp-item">
+                  <p class="exp-date" data-i18n="exp.job4.date">09/2022 – 09/2023</p>
+                  <div class="exp-head">
+                    <h4 class="exp-company">Mercedes-Benz Tech Innovation</h4>
+                    <span class="exp-role" data-i18n="exp.job4.role">Specialist, HR Analytics</span>
+                  </div>
+                  <p class="exp-text" data-i18n="exp.job4.text">HR dashboards, automated pipelines, statistical modeling, and Power BI rollout.</p>
+                </li>
+              </ol>
+            </div>
+
+            <div class="bg-side-col">
+              <!-- Profile & Portrait Card bundled with Education & Stack -->
+              <aside class="glass-panel profile-card" data-reveal>
+                <div class="profile-media">
+                  <img class="profile-img" src="images/dennis-portrait.jpg" alt="Portrait of Dennis Linnert" data-i18n-attr="alt:profile.portraitAlt" width="144" height="180" loading="lazy" decoding="async" />
+                </div>
+                <div class="profile-body">
+                  <p class="profile-kicker" data-i18n="profile.kicker">Profile</p>
+                  <h3 class="profile-name">Dennis Linnert</h3>
+                  <p class="profile-role" data-i18n="profile.role">Data Analyst · M.Sc. AI &amp; Data Analytics</p>
+                  <p class="profile-bio" data-i18n="profile.bio">Bridging clean data architectures and business intelligence with pragmatic AI agent workflows.</p>
+                  <ul class="profile-pills">
+                    <li>Netze BW</li>
+                    <li data-i18n="profile.pillGrade">M.Sc. 1.1</li>
+                    <li>DE / EN</li>
+                  </ul>
+                </div>
+              </aside>
+
+              <div class="glass-panel timeline-card" data-reveal>
+                <h3 class="bg-col-title" data-i18n="edu.heading">Education</h3>
+                <ol class="edu-list">
+                  <li class="edu-item">
+                    <p class="edu-date" data-i18n="edu.m1.date">2023 – 2025</p>
+                    <h4 class="edu-school">Hochschule Neu-Ulm</h4>
+                    <p class="edu-degree" data-i18n="edu.m1.degree">M.Sc. Artificial Intelligence &amp; Data Analytics</p>
+                    <p class="edu-summary" data-i18n="edu.m1.summary">Grade 1.1 · Thesis: GNNs on quantum-chemical data (1.0)</p>
+                  </li>
+                  <li class="edu-item">
+                    <p class="edu-date" data-i18n="edu.b1.date">2018 – 2022</p>
+                    <h4 class="edu-school" data-i18n="edu.b1.school">University of Konstanz</h4>
+                    <p class="edu-degree" data-i18n="edu.b1.degree">B.Sc. Economics</p>
+                    <p class="edu-summary" data-i18n="edu.b1.summary">Grade 1.7 · Thesis: Panel data econometrics in R</p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel stack-explorer" id="stack-explorer" data-reveal>
+            <div class="stack-explorer-head">
+              <div>
+                <h3 class="bg-col-title stack-heading" data-i18n="stack.heading">Core stack &amp; AI workflow</h3>
+                <p class="stack-sub" data-i18n="stack.sub">Filter by area and select any skill to see how I use it: hands-on in production vs. steered through AI agents.</p>
+              </div>
+              <div class="stack-tabs" id="stack-tabs" role="tablist" aria-label="Filter stack" data-i18n-attr="aria-label:stack.filterAria"></div>
+            </div>
+
+            <div class="stack-workbench">
+              <div class="stack-grid" id="stack-grid" role="listbox" aria-label="Skills" data-i18n-attr="aria-label:stack.listAria"></div>
+              <aside class="stack-detail" id="stack-detail" aria-live="polite"></aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 04 Contact ============ -->
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <p class="section-kicker" data-i18n="contact.kicker">04 / Contact</p>
+            <h2 class="section-title" data-i18n="contact.title">Get in touch</h2>
+          </div>
+          <div class="contact-grid">
+            <div class="glass-panel contact-info" data-reveal>
+              <p class="contact-intro" data-i18n="contact.intro">Open to conversations about data engineering, applied ML, and analytics projects. Send a note below or reach out directly.</p>
+              <ul class="contact-list">
+                <li class="contact-item-email">
+                  <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+                  <a href="mailto:dennis.linnert@hotmail.com">dennis.linnert@hotmail.com</a>
+                  <button type="button" class="copy-btn" id="copy-email" data-copy-email="dennis.linnert@hotmail.com" aria-label="Copy email address" data-i18n="contact.copy" data-i18n-attr="aria-label:contact.copyAria">Copy</button>
+                </li>
+                <li>
+                  <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></span>
+                  <a href="https://www.linkedin.com/in/dennis-linnert-7a99b620b/" target="_blank" rel="noopener noreferrer">LinkedIn · Dennis Linnert</a>
+                </li>
+                <li>
+                  <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></span>
+                  <a href="https://github.com/dennisl-de" target="_blank" rel="noopener noreferrer">GitHub · dennisl-de</a>
+                </li>
+              </ul>
+            </div>
+            <form class="glass-panel contact-form" id="contact-form" method="POST" action="https://formspree.io/f/mrbzpvyq" data-reveal>
+              <input type="hidden" name="_subject" value="Contact request from github website" />
+              <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Leave empty" />
+              <div class="form-field">
+                <label for="contact-email" data-i18n="contact.formEmail">Your email</label>
+                <input type="email" id="contact-email" name="_replyto" placeholder="your@email.com" autocomplete="email" required data-i18n-attr="placeholder:contact.formEmailPh" />
+              </div>
+              <div class="form-field">
+                <label for="contact-message" data-i18n="contact.formMessage">Message</label>
+                <textarea id="contact-message" name="message" rows="4" placeholder="Write a short note about your question or project…" required data-i18n-attr="placeholder:contact.formMessagePh"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">
+                <span data-i18n="contact.submit">Send message</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              </button>
+              <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p class="footer-copy">© <span id="year" class="tabular-nums">2026</span> Dennis Linnert</p>
+        <button class="footer-privacy" id="privacy-open" type="button" data-i18n="footer.privacy">Privacy</button>
+      </div>
+    </footer>
+  </div>
 
   <dialog class="privacy-dialog" id="privacy-dialog" aria-labelledby="privacy-title">
     <div class="privacy-head">
@@ -272,6 +322,7 @@
   </button>
 
   <script src="js/i18n.js" defer></script>
+  <script src="js/scene3d.js" defer></script>
   <script src="js/main.js" defer></script>
   <script data-goatcounter="https://dennis9699.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
